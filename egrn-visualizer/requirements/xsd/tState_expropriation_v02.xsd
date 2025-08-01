@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="tDocument_requisites_v02.xsd"/>
+	<xsd:complexType name="StateExpropriationExp">
+		<xsd:annotation>
+			<xsd:documentation>Изъятие для государственных или муниципальных нужд</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="expropriation_info">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о решении об изъятии земельного участка и (или) расположенного на нем объекта недвижимости для государственных или муниципальных нужд</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="expropriation_info_type" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/117/items">Сведения о решении об изъятии земельного участка и (или) расположенного на нем объекта недвижимости для государственных или муниципальных нужд</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="origin_content" type="MultiLiner" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Содержание отметки при возникновении </xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="document_requisites" type="DocumentRequisitesExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Реквизиты решения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="extinguishment_info" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Погашение сведений о решении об изъятии земельного участка и (или) расположенного на нем объекта недвижимого имущества для государственных или муниципальных нужд</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="registrator_decision" type="xsd:string" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Решение государственного регистратора прав</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="extinguishment_content" type="MultiLiner" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Содержание отметки при погашении </xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

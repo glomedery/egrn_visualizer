@@ -1,0 +1,411 @@
+<registry_record>
+	<metadata>
+		<status>actual</status>
+		<last_change_record_number>50:20:0050519:290-17</last_change_record_number>
+		<last_container_fixed_at>2023-07-06T08:00:10+00:00</last_container_fixed_at>
+	</metadata>
+	<base_data>
+		<land_record>
+			<record_info>
+				<record_number>50:20:0050519:290</record_number>
+				<section_number>50:20:0050519:290</section_number>
+				<registration_date>2005-07-21T00:00:00+04:00</registration_date>
+			</record_info>
+			<object>
+				<common_data>
+					<cad_number>50:20:0050519:290</cad_number>
+					<quarter_cad_number>50:20:0050519</quarter_cad_number>
+					<type>
+						<code>002001001000</code>
+						<value>Земельный участок</value>
+					</type>
+					<previously_posted>true</previously_posted>
+				</common_data>
+				<formation_method>
+					<code>2</code>
+					<value>Раздел</value>
+				</formation_method>
+				<subtype>
+					<code>01</code>
+					<value>Землепользование</value>
+				</subtype>
+			</object>
+			<cad_links>
+				<ascendant_cad_numbers>
+					<ascendant_cad_number>
+						<cad_number>50:20:0050519:288</cad_number>
+					</ascendant_cad_number>
+				</ascendant_cad_numbers>
+				<included_objects>
+					<included_object>
+						<cad_number>50:20:0000000:23664</cad_number>
+					</included_object>
+					<included_object>
+						<cad_number>50:20:0000000:24474</cad_number>
+					</included_object>
+				</included_objects>
+				<old_numbers>
+					<old_number>
+						<number>50-50-20/084/2005-440</number>
+						<number_type>
+							<code>02</code>
+							<value>Условный номер</value>
+						</number_type>
+					</old_number>
+				</old_numbers>
+			</cad_links>
+			<params>
+				<category>
+					<type>
+						<code>003002000000</code>
+						<value>Земли населенных пунктов</value>
+					</type>
+					<underlying_docs>
+						<underlying_doc>
+							<document_code>
+								<code>558401020000</code>
+								<value>Акты органов государственной власти или органов местного самоуправления</value>
+							</document_code>
+							<document_date>1995-03-28</document_date>
+							<document_name>Постановление Главы администрации Ершовского с/о</document_name>
+							<document_number>226</document_number>
+							<migration_id>
+								<doc_uis_id>50.DOC.G.1294025334</doc_uis_id>
+							</migration_id>
+						</underlying_doc>
+					</underlying_docs>
+				</category>
+				<area>
+					<type>
+						<code>009</code>
+						<value>Уточненная площадь</value>
+					</type>
+					<value>532</value>
+				</area>
+				<common_property>false</common_property>
+				<permitted_use>
+					<permitted_use_established>
+						<by_document>Для индивидуального жилищного строительства</by_document>
+						<underlying_documents>
+							<underlying_document>
+								<document_code>
+									<code>558401020000</code>
+									<value>Акты органов государственной власти или органов местного самоуправления</value>
+								</document_code>
+								<document_date>1995-03-28</document_date>
+								<document_name>Постановление Главы администрации Ершовского с/о</document_name>
+								<document_number>226</document_number>
+								<migration_id>
+									<doc_uis_id>50.DOC.G.1294025335</doc_uis_id>
+								</migration_id>
+							</underlying_document>
+						</underlying_documents>
+						<land_use>
+							<code>142001010000</code>
+							<value>Для индивидуальной жилой застройки</value>
+						</land_use>
+					</permitted_use_established>
+				</permitted_use>
+			</params>
+			<egrp_data>
+				<address>
+					<address_fias>
+						<level_settlement>
+							<kladr>5002200000000</kladr>
+							<region>
+								<code>50</code>
+								<value>Московская область</value>
+							</region>
+						</level_settlement>
+						<detailed_level>
+							<level1>
+								<type_level1>уч.</type_level1>
+								<name_level1>уч.117</name_level1>
+							</level1>
+						</detailed_level>
+					</address_fias>
+					<readable_address>Московская область, Одинцовский район, Ершовский с.о., дер.Супонево, ГП-1, уч.117</readable_address>
+				</address>
+			</egrp_data>
+			<address_location>
+				<address>
+					<address_fias>
+						<detailed_level>
+							<street>
+								<name_street>Велич</name_street>
+								<type_street>тер</type_street>
+							</street>
+							<level1>
+								<name_level1>22</name_level1>
+								<type_level1>уч</type_level1>
+							</level1>
+						</detailed_level>
+						<level_settlement>
+							<city>
+								<name_city>с/п Ершовское</name_city>
+								<type_city>тер</type_city>
+							</city>
+							<district>
+								<name_district>Одинцовский</name_district>
+								<type_district>р-н</type_district>
+							</district>
+							<kladr>5002200019600</kladr>
+							<locality>
+								<name_locality>Супонево</name_locality>
+								<type_locality>д</type_locality>
+							</locality>
+							<okato>46241819004</okato>
+							<region>
+								<code>50</code>
+								<value>Московская область</value>
+							</region>
+						</level_settlement>
+					</address_fias>
+					<readable_address>Российская Федерация, Московская область, Одинцовский городской округ, деревня Супонево, территория Велич, участок 22</readable_address>
+					<note>Российская Федерация, Московская область, Одинцовский городской округ, деревня Супонево, территория Велич, участок 22</note>
+				</address>
+				<rel_position>
+					<in_boundaries_mark>true</in_boundaries_mark>
+				</rel_position>
+			</address_location>
+			<contours_location>
+				<contours>
+					<contour>
+						<entity_spatial>
+							<sk_id>МСК-50, зона 2</sk_id>
+							<spatials_elements>
+								<spatial_element>
+									<ordinates>
+										<ordinate>
+											<delta_geopoint>0.1</delta_geopoint>
+											<num_geopoint>840</num_geopoint>
+											<ord_nmb>1</ord_nmb>
+											<x>2148238.1</x>
+											<y>468941.26</y>
+										</ordinate>
+										<ordinate>
+											<delta_geopoint>0.1</delta_geopoint>
+											<num_geopoint>841</num_geopoint>
+											<ord_nmb>2</ord_nmb>
+											<x>2148255.98</x>
+											<y>468911.38</y>
+										</ordinate>
+										<ordinate>
+											<delta_geopoint>0.1</delta_geopoint>
+											<num_geopoint>845</num_geopoint>
+											<ord_nmb>3</ord_nmb>
+											<x>2148268.67</x>
+											<y>468919.01</y>
+										</ordinate>
+										<ordinate>
+											<delta_geopoint>0.1</delta_geopoint>
+											<num_geopoint>844</num_geopoint>
+											<ord_nmb>4</ord_nmb>
+											<x>2148249.66</x>
+											<y>468950.75</y>
+										</ordinate>
+										<ordinate>
+											<delta_geopoint>0.1</delta_geopoint>
+											<num_geopoint>840</num_geopoint>
+											<ord_nmb>1</ord_nmb>
+											<x>2148238.1</x>
+											<y>468941.26</y>
+										</ordinate>
+									</ordinates>
+									<type_unit>
+										<code>01</code>
+										<value>Полигон</value>
+									</type_unit>
+								</spatial_element>
+							</spatials_elements>
+						</entity_spatial>
+					</contour>
+				</contours>
+			</contours_location>
+			<costs>
+				<cost>
+					<approvement_date>2006-03-26</approvement_date>
+					<approvement_doc_requisites>
+						<document_code>
+							<code>558401059900</code>
+							<value>Иные акты, свидетельства о правах на объекты недвижимости</value>
+						</document_code>
+						<document_date>2006-03-22</document_date>
+						<document_name>Акт приема-передачи документов для внесения в государственный реестр земель кадастрового района сведений о ранее учтенных земельных участках и государственного кадастрового учета текущих изменений сведений об экономических характеристиках земельных участк</document_name>
+						<document_number>50:20-1</document_number>
+						<migration_id>
+							<doc_uis_id>50.DOC.G.6760871</doc_uis_id>
+						</migration_id>
+					</approvement_doc_requisites>
+					<archive_date>2006-03-26</archive_date>
+					<cost_index>779.69</cost_index>
+					<index_approvement_doc>
+						<document_code>
+							<code>558401059900</code>
+							<value>Иные акты, свидетельства о правах на объекты недвижимости</value>
+						</document_code>
+						<document_date>2006-03-22</document_date>
+						<document_name>Акт приема-передачи документов для внесения в государственный реестр земель кадастрового района сведений о ранее учтенных земельных участках и государственного кадастрового учета текущих изменений сведений об экономических характеристиках земельных участк</document_name>
+						<document_number>50:20-1</document_number>
+						<migration_id>
+							<doc_uis_id>50.DOC.G.6760870</doc_uis_id>
+						</migration_id>
+					</index_approvement_doc>
+					<registration_date>2007-11-09</registration_date>
+					<value>414795.08</value>
+				</cost>
+				<cost>
+					<approvement_date>2011-11-30</approvement_date>
+					<approvement_doc_requisites>
+						<document_code>
+							<code>558401010299</code>
+							<value>Иная сделка</value>
+						</document_code>
+						<document_date>2011-11-25</document_date>
+						<document_issuer>МИНИСТЕРСТВОМ ЭКОЛОГИИ И ПРИРОДОПОЛЬЗОВАНИЯ МОСКОВСКОЙ ОБЛАСТИ</document_issuer>
+						<document_name>РАСПОРЯЖЕНИЕ МИНИСТЕРСТВА ЭКОЛОГИИ И ПРИРОДОПОЛЬЗОВАНИЯ МОСКОВСКОЙ ОБЛАСТИ</document_name>
+						<document_number>236-РМ</document_number>
+						<migration_id>
+							<doc_uis_id>50.DOC.G.109121231</doc_uis_id>
+						</migration_id>
+					</approvement_doc_requisites>
+					<archive_date>2011-11-25</archive_date>
+					<cost_index>2680.84</cost_index>
+					<determination_date>2010-01-01</determination_date>
+					<index_approvement_doc>
+						<document_code>
+							<code>558401010299</code>
+							<value>Иная сделка</value>
+						</document_code>
+						<document_date>2011-11-25</document_date>
+						<document_issuer>МИНИСТЕРСТВОМ ЭКОЛОГИИ И ПРИРОДОПОЛЬЗОВАНИЯ МОСКОВСКОЙ ОБЛАСТИ</document_issuer>
+						<document_name>РАСПОРЯЖЕНИЕ МИНИСТЕРСТВА ЭКОЛОГИИ И ПРИРОДОПОЛЬЗОВАНИЯ МОСКОВСКОЙ ОБЛАСТИ</document_name>
+						<document_number>236-РМ</document_number>
+						<migration_id>
+							<doc_uis_id>50.DOC.G.109121230</doc_uis_id>
+						</migration_id>
+					</index_approvement_doc>
+					<registration_date>2011-11-25</registration_date>
+					<value>1426206.88</value>
+				</cost>
+				<cost>
+					<approvement_date>2013-11-29</approvement_date>
+					<approvement_doc_requisites>
+						<document_code>
+							<code>558221080000</code>
+							<value>Акт об утверждении результатов определения кадастровой стоимости</value>
+						</document_code>
+						<document_date>2013-11-27</document_date>
+						<document_issuer>РАСПОРЯЖЕНИЕ МИНИСТЕРСТВА ЭКОЛОГИИ И ПРИРОДОПОЛЬЗОВАНИЯ МОСКОВСКОЙ ОБЛАСТИ</document_issuer>
+						<document_name>РАСПОРЯЖЕНИЕ МИНИСТЕРСТВА ЭКОЛОГИИ И ПРИРОДОПОЛЬЗОВАНИЯ МОСКОВСКОЙ ОБЛАСТИ</document_name>
+						<document_number>566-РМ</document_number>
+						<migration_id>
+							<doc_uis_id>50.DOC.G.837896200</doc_uis_id>
+						</migration_id>
+					</approvement_doc_requisites>
+					<cost_index>3667.97</cost_index>
+					<determination_date>2013-01-01</determination_date>
+					<index_approvement_doc>
+						<document_code>
+							<code>558221080000</code>
+							<value>Акт об утверждении результатов определения кадастровой стоимости</value>
+						</document_code>
+						<document_date>2013-11-27</document_date>
+						<document_issuer>РАСПОРЯЖЕНИЕ МИНИСТЕРСТВА ЭКОЛОГИИ И ПРИРОДОПОЛЬЗОВАНИЯ МОСКОВСКОЙ ОБЛАСТИ</document_issuer>
+						<document_name>РАСПОРЯЖЕНИЕ МИНИСТЕРСТВА ЭКОЛОГИИ И ПРИРОДОПОЛЬЗОВАНИЯ МОСКОВСКОЙ ОБЛАСТИ</document_name>
+						<document_number>566-РМ</document_number>
+						<migration_id>
+							<doc_uis_id>50.DOC.G.837896201</doc_uis_id>
+						</migration_id>
+					</index_approvement_doc>
+					<registration_date>2013-12-09</registration_date>
+					<value>1951360.04</value>
+				</cost>
+				<cost>
+					<application_date>2019-01-01</application_date>
+					<approvement_doc_requisites>
+						<document_code>
+							<code>558221080000</code>
+							<value>Акт об утверждении результатов определения кадастровой стоимости</value>
+						</document_code>
+						<document_date>2018-11-27</document_date>
+						<document_issuer>Министерство имущественных отношений Московской области</document_issuer>
+						<document_name>распоряжение Министерства имущественных отношений Московской области</document_name>
+						<document_number>15ВР-1633</document_number>
+						<migration_id>
+							<doc_uis_id>50.DOC.G.1294025328</doc_uis_id>
+						</migration_id>
+					</approvement_doc_requisites>
+					<cost_index>2597.97</cost_index>
+					<determination_date>2018-01-01</determination_date>
+					<index_approvement_doc>
+						<document_code>
+							<code>558221080000</code>
+							<value>Акт об утверждении результатов определения кадастровой стоимости</value>
+						</document_code>
+						<document_date>2018-11-27</document_date>
+						<document_issuer>Министерство имущественных отношений Московской области</document_issuer>
+						<document_name>распоряжение Министерства имущественных отношений Московской области</document_name>
+						<document_number>15ВР-1633</document_number>
+						<migration_id>
+							<doc_uis_id>50.DOC.G.1294025329</doc_uis_id>
+						</migration_id>
+					</index_approvement_doc>
+					<registration_date>2019-01-17</registration_date>
+					<value>1382120.04</value>
+				</cost>
+				<cost>
+					<application_date>2022-01-01</application_date>
+					<approvement_doc_requisites>
+						<document_code>
+							<code>558221080000</code>
+							<value>Акт об утверждении результатов определения кадастровой стоимости</value>
+						</document_code>
+						<document_date>2021-11-29</document_date>
+						<document_issuer>Министерство имущественных отношений Московской области</document_issuer>
+						<document_name>Распоряжение Министерства имущественных отношений Московской области от 29.11.2021 №15ВР-2209</document_name>
+						<document_number>15ВР-2209</document_number>
+					</approvement_doc_requisites>
+					<cost_index>3039.62</cost_index>
+					<determination_couse>
+						<code>06</code>
+						<value>Акт бюджетного учреждения, созданного субъектом Российской Федерации, об определении кадастровой стоимости в соответствии со статьей 16 Закона 237-ФЗ</value>
+					</determination_couse>
+					<determination_date>2018-01-01</determination_date>
+					<registration_date>2022-03-04</registration_date>
+					<value>1617077.84</value>
+				</cost>
+				<cost>
+					<application_date>2023-01-01</application_date>
+					<approvement_doc_requisites>
+						<document_code>
+							<code>558221080000</code>
+							<value>Акт об утверждении результатов определения кадастровой стоимости</value>
+						</document_code>
+						<document_date>2022-11-28</document_date>
+						<document_issuer>Министерство имущественных отношений Московской области</document_issuer>
+						<document_name>Распоряжение</document_name>
+						<document_number>15ВР-2452</document_number>
+					</approvement_doc_requisites>
+					<cost_index>4334.54</cost_index>
+					<determination_couse>
+						<value>Акт об утверждении результатов определения кадастровой стоимости, полученных в соответствии с положениями Закона 237-ФЗ </value>
+					</determination_couse>
+					<determination_date>2022-01-01</determination_date>
+					<index_approvement_doc>
+						<document_code>
+							<code>558221080000</code>
+							<value>Акт об утверждении результатов определения кадастровой стоимости</value>
+						</document_code>
+						<document_date>2022-11-28</document_date>
+						<document_issuer>Министерство имущественных отношений Московской области</document_issuer>
+						<document_name>Распоряжение</document_name>
+						<document_number>15ВР-2452</document_number>
+					</index_approvement_doc>
+					<registration_date>2022-12-25</registration_date>
+					<value>2305975.28</value>
+				</cost>
+			</costs>
+		</land_record>
+	</base_data>
+</registry_record>

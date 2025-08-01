@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="commonSimpleTypes.xsd"/>
+	<xsd:include schemaLocation="tFIO_v01.xsd"/>
+	<xsd:complexType name="CadWork">
+		<xsd:annotation>
+			<xsd:documentation>Кадастровая работа</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="work_type" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/65/items">Вид выполненных кадастровых работ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="fio_cad_ingineer" type="Fio" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Фамилия Имя Отчество кадастрового инженера, который выполнял кадастровые работы в отношении объекта недвижимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cadastral_engineer_snils" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>СНИЛС кадастрового инженера</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cadastral_engineer_attest_number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Номер квалификационного аттестата кадастрового инженера</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cadastral_engineer_registry_number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Номер регистрации в государственном реестре лиц, осуществляющих кадастровую деятельность, кадастровых инженеров</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cadastral_engineer_agreement" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Номер заключения договора на выполнение кадастровых работ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cadastral_engineer_date" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата заключения договора на выполнение кадастровых работ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="date_cadastral" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата завершения кадастровых работ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="purpose" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Цель кадастровых работ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="dated_cad_work" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Устаревшие сведения о кадастровом инженере</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="organization" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Наименование организации, в которой работал КИ</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="email" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Адрес электронной почты</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="telefon" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Телефон</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="address" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Контактный адрес</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+</xsd:schema>

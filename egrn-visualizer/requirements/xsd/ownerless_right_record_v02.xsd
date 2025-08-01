@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="tRight_holders_v02.xsd"/>
+	<xsd:include schemaLocation="tRecordInfo_v02.xsd"/>
+	<xsd:include schemaLocation="tInfo_v02.xsd"/>
+	<xsd:complexType name="OwnerlessRightRecordExp">
+		<xsd:annotation>
+			<xsd:documentation>Запись о праве (бесхозяйное имущество)</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="record_info" type="RecordInfo">
+				<xsd:annotation>
+					<xsd:documentation>Системные данные записи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ownerless_right_data">
+				<xsd:annotation>
+					<xsd:documentation>Общие сведения о правах на бесхозяйное имущество</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="cad_number" type="xsd:string">
+							<xsd:annotation>
+								<xsd:documentation>Кадастровый номер объекта недвижимого имущества</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="ownerless_right_number" type="RecordNumber">
+							<xsd:annotation>
+								<xsd:documentation>Номер регистрации</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="ownerless_right_type" type="Dict">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/123/items?hierarchy_view=true">Вид права (бесхозяйное имущество)</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="shares" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Размер доли в праве</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:choice>
+									<xsd:element name="share_unknown">
+										<xsd:annotation>
+											<xsd:documentation>Не установлена</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:sequence>
+												<xsd:element name="share_unknown" type="xsd:string">
+													<xsd:annotation>
+														<xsd:documentation>Не установлена</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:sequence>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="is_shared">
+										<xsd:annotation>
+											<xsd:documentation>Указан размер доли</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:sequence>
+												<xsd:element name="shares">
+													<xsd:annotation>
+														<xsd:documentation>Размеры доли в праве</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:sequence>
+															<xsd:element name="share" maxOccurs="unbounded">
+																<xsd:annotation>
+																	<xsd:documentation>Размер доли в праве</xsd:documentation>
+																</xsd:annotation>
+																<xsd:complexType>
+																	<xsd:all>
+																		<xsd:element name="numerator" type="xsd:integer">
+																			<xsd:annotation>
+																				<xsd:documentation>Числитель</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="denominator" type="xsd:integer">
+																			<xsd:annotation>
+																				<xsd:documentation>Знаменатель</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:all>
+																</xsd:complexType>
+															</xsd:element>
+														</xsd:sequence>
+													</xsd:complexType>
+												</xsd:element>
+											</xsd:sequence>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:choice>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="share_description" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание доли текстом</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="authority_name" type="xsd:string">
+							<xsd:annotation>
+								<xsd:documentation>Наименование органа местного самоуправления (органа государственной власти - для городов федерального значения Москвы, Санкт-Петербурга, Севастополя), представившего заявление о постановке на учет данного объекта недвижимости в качестве бесхозяйного</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="new_right" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Зарегистрировано право собственности</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="new_right_number" type="RightRecordNumber">
+										<xsd:annotation>
+											<xsd:documentation>Номер регистрации права собственности</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="new_right_date" type="dateTimeWithUserTZ">
+										<xsd:annotation>
+											<xsd:documentation>Дата регистрации права собственности</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="cancel_ownerless" type="xsd:boolean">
+										<xsd:annotation>
+											<xsd:documentation>Снят с учета</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="right_holders">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о правообладателе</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:choice>
+						<xsd:element name="right_holders">
+							<xsd:annotation>
+								<xsd:documentation>Правообладатели</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="right_holders">
+										<xsd:annotation>
+											<xsd:documentation>Сведения о правообладателях</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:sequence>
+												<xsd:element name="right_holder" type="RightHolderExp" maxOccurs="unbounded">
+													<xsd:annotation>
+														<xsd:documentation>Правообладатель</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:sequence>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="no_holders">
+							<xsd:annotation>
+								<xsd:documentation>Не установлены</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="no_holder" type="xsd:string">
+										<xsd:annotation>
+											<xsd:documentation>Не установлен</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:choice>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="underlying_documents">
+				<xsd:annotation>
+					<xsd:documentation>Документы-основания</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="underlying_document" type="DocumentRequisitesExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Документ-основание</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="special_marks" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Особые отметки Регистратора</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:sequence>
+						<xsd:element name="special_mark" type="InfoExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Особая отметка Регистратора</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<!--Редакция схемы schemas_4_6-->
+	<xsd:include schemaLocation="cadastral_records_v02.xsd"/>
+	<xsd:include schemaLocation="Bound_record_v02.xsd"/>
+	<xsd:include schemaLocation="right_record_v02.xsd"/>
+	<xsd:include schemaLocation="restrict_record_v02.xsd"/>
+	<xsd:include schemaLocation="deal_record_v02.xsd"/>
+	<xsd:include schemaLocation="ownerless_right_record_v02.xsd"/>
+	<xsd:element name="registry_record">
+		<xsd:annotation>
+			<xsd:documentation>Реестровая запись</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexType>
+			<xsd:all>
+				<xsd:element name="metadata" type="Metadata">
+					<xsd:annotation>
+						<xsd:documentation>Метаданные</xsd:documentation>
+					</xsd:annotation>
+				</xsd:element>
+				<xsd:element name="base_data" type="BaseDataExp">
+					<xsd:annotation>
+						<xsd:documentation>Базовый блок</xsd:documentation>
+					</xsd:annotation>
+				</xsd:element>
+			</xsd:all>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:complexType name="BaseDataExp">
+		<xsd:annotation>
+			<xsd:documentation>Базовые сведения ЕГРН</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element name="land_record" type="LandRecordExp">
+				<xsd:annotation>
+					<xsd:documentation>Запись о земельном участке</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="room_record" type="RoomRecordExp">
+				<xsd:annotation>
+					<xsd:documentation>Запись о помещении</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="property_complex_record" type="PropertyComplexRecordExp">
+				<xsd:annotation>
+					<xsd:documentation>Запись о предприятии</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="unified_real_estate_complex_record" type="UnifiedRealEstateComplexRecordExp">
+				<xsd:annotation>
+					<xsd:documentation>Запись о едином недвижимом комплексе</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="object_under_construction_record" type="ObjectUnderConstructionRecordExp">
+				<xsd:annotation>
+					<xsd:documentation>Запись об объекте незавершенного строительства</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="build_record" type="BuildRecordExp">
+				<xsd:annotation>
+					<xsd:documentation>Запись о здании</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="construction_record" type="ConstructionRecordExp">
+				<xsd:annotation>
+					<xsd:documentation>Запись о сооружении</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="car_parking_space_record" type="CarParkingSpaceRecordExp">
+				<xsd:annotation>
+					<xsd:documentation>Запись о машино-месте</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="land_part_record" type="LandPartRecord">
+				<xsd:annotation>
+					<xsd:documentation>Запись о части земельного участка</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="build_part_record" type="BuildPartRecord">
+				<xsd:annotation>
+					<xsd:documentation>Запись о части здания</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="construction_part_record" type="ConstructionPartRecord">
+				<xsd:annotation>
+					<xsd:documentation>Запись о части сооружения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="room_part_record" type="RoomPartRecord">
+				<xsd:annotation>
+					<xsd:documentation>Запись о части помещения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="right_record" type="RightRecordExp">
+				<xsd:annotation>
+					<xsd:documentation>Запись о праве</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="restrict_record" type="RestrictRecordExp">
+				<xsd:annotation>
+					<xsd:documentation>Запись об ограничении</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="deal_record" type="DealRecordExp">
+				<xsd:annotation>
+					<xsd:documentation>Запись о сделке</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ownerless_right_record" type="OwnerlessRightRecordExp">
+				<xsd:annotation>
+					<xsd:documentation>Запись о праве (бесхозяйное имущество)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="zones_and_territories_record" type="ZonesAndTerritoriesRecordExp">
+				<xsd:annotation>
+					<xsd:documentation>Запись о зоне с особыми условиями использования территории, территориальной зоне, территории объекта культурного наследия, территории опережающего развития, зоне территориального развития в Российской Федерации, игорной зоне, о лесничестве, об особо охраняемой природной территории, об особой экономической зоне, охотничьих угодьях</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:choice>
+	</xsd:complexType>
+	<xsd:complexType name="Metadata">
+		<xsd:annotation>
+			<xsd:documentation>Метаданные</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="status" type="xsd:string"/>
+			<xsd:element name="last_change_record_number" type="xsd:string"/>
+			<xsd:element name="last_container_fixed_at" type="dateTimeWithUserTZ"/>
+		</xsd:all>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="commonSimpleTypes.xsd"/>
+	<xsd:include schemaLocation="tDict_v01.xsd"/>
+	<xsd:complexType name="OldNumbers">
+		<xsd:annotation>
+			<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="number_type" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/95/items?hierarchy_view=false">Вид номера</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Номер</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="assignment_date" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата присвоения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="assigner" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Организация, присвоившая номер</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="tDocument_requisites_v02.xsd"/>
+	<xsd:complexType name="DduDealSubjectExp">
+		<xsd:annotation>
+			<xsd:documentation>Описание предмета долевого участия</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="house_descriptions">
+				<xsd:annotation>
+					<xsd:documentation>Описание домов</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="house_description" type="HouseDescription" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Описание дома</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="enforcement" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Обеспечение исполнения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:choice>
+						<xsd:element name="insurance">
+							<xsd:annotation>
+								<xsd:documentation>Страхование</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="insurer" type="Dict">
+										<xsd:annotation>
+											<xsd:documentation source="http://10.128.21.10/catalogs/145/items">Страховщик (в соответствии со Списком страховщиков, соответствующих требованиям 214-ФЗ)</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="insurance_type">
+										<xsd:annotation>
+											<xsd:documentation>Обеспечено страхование</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:choice>
+												<xsd:element name="all_insurance">
+													<xsd:annotation>
+														<xsd:documentation>Всех участников</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:sequence>
+															<xsd:element name="all" type="xsd:string">
+																<xsd:annotation>
+																	<xsd:documentation>Всех участников</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:sequence>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="each_insurance">
+													<xsd:annotation>
+														<xsd:documentation>Каждого участника</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:sequence>
+															<xsd:element name="each" type="xsd:string">
+																<xsd:annotation>
+																	<xsd:documentation>Каждого участника</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:sequence>
+													</xsd:complexType>
+												</xsd:element>
+											</xsd:choice>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="insurance_docs" type="DocumentRequisitesExp">
+										<xsd:annotation>
+											<xsd:documentation>Реквизиты договора страхования</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="period_info">
+										<xsd:annotation>
+											<xsd:documentation>Срок действия договора страхования</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="start_date" type="xsd:date">
+													<xsd:annotation>
+														<xsd:documentation>Срок действия с</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="end_date" type="xsd:date" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Срок действия по</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="validity_time" type="xsd:string" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Срок действия текстом</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="insurance_sum" type="PositiveDecimal">
+										<xsd:annotation>
+											<xsd:documentation>Страховая сумма</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="cancel_date" type="xsd:date" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Дата расторжения или прекращения договора страхования</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="guarantee">
+							<xsd:annotation>
+								<xsd:documentation>Поручительство</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="guarantor" type="xsd:string">
+										<xsd:annotation>
+											<xsd:documentation>Поручитель</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="guarantee_type">
+										<xsd:annotation>
+											<xsd:documentation>Обеспечено поручительство</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:choice>
+												<xsd:element name="all_guarantee">
+													<xsd:annotation>
+														<xsd:documentation>Всех участников</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:sequence>
+															<xsd:element name="all" type="xsd:string">
+																<xsd:annotation>
+																	<xsd:documentation>Всех участников</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:sequence>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="each_guarantee">
+													<xsd:annotation>
+														<xsd:documentation>Каждого участника</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:sequence>
+															<xsd:element name="each" type="xsd:string">
+																<xsd:annotation>
+																	<xsd:documentation>Каждого участника</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:sequence>
+													</xsd:complexType>
+												</xsd:element>
+											</xsd:choice>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="guarantee_docs" type="DocumentRequisitesExp">
+										<xsd:annotation>
+											<xsd:documentation>Реквизиты договора поручительства</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="period_info">
+										<xsd:annotation>
+											<xsd:documentation>Срок действия договора поручительства</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="start_date" type="xsd:date">
+													<xsd:annotation>
+														<xsd:documentation>Срок действия с</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="end_date" type="xsd:date" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Срок действия по</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="validity_time" type="xsd:string" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Срок действия текстом</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="guarantee_sum" type="PositiveDecimal">
+										<xsd:annotation>
+											<xsd:documentation>Cумма (размер) предоставляемого поручительства</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="cancel_date" type="xsd:date" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Дата расторжения или прекращения поручительства</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="no_enforcement">
+							<xsd:annotation>
+								<xsd:documentation>Страхование не предусмотрено</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="no_enforcement_mark" type="xsd:boolean">
+										<xsd:annotation>
+											<xsd:documentation>Страхование не предусмотрено</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:choice>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="text_enforcement" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Текстовое описание обеспечения исполнения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="deposit_words" type="DepositInfo" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Слова о нахождении в залоге в соответствии с п.138 Приказа от 16.12.2015 № 943</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ods_description" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Текстовое описание объекта долевого строительства</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="bank" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Банк, в котором в соответствии с договором участия в долевом строительстве должен быть открыт специальный счет эскроу для условного депонирования денежных средств в счет уплаты цены такого договора</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="bank_email" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Адрес электронной почты банка, в котором открыт счет эскроу</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="another_guarantors" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Поручители/сопоручители, заключившие договор поручительства по обязательствам застройщика, размер уставного капитала которого не соответствует требованиям 214-ФЗ</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="another_guarantor" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Поручитель/сопоручитель, заключивший договор поручительства по обязательствам застройщика, размер уставного капитала которого не соответствует требованиям 214-ФЗ</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="another_guarantor_name" type="xsd:string">
+										<xsd:annotation>
+											<xsd:documentation>Поручитель/сопоручитель</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="HouseDescription">
+		<xsd:annotation>
+			<xsd:documentation>Описание дома</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="location_description" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Описание местоположения на земельном участке</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="house_number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>№ дома</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="housing_number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>№ корпуса</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="building_number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>№ строения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="plan_room_quantity" type="PositiveDecimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Планируемое количество создаваемых помещений</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="plan_rooms_area" type="PositiveDecimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Общая площадь создаваемых помещений (кв.м.)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="first_contract_mark" type="xsd:boolean" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Первый ДДУ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="first_ddu_date" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата регистрации первого ДДУ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="room_descriptions" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Описание помещений</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="room_description" type="RoomDescription" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Описание помещения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="RoomDescription">
+		<xsd:annotation>
+			<xsd:documentation>Описание помещения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="room_name" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Наименование помещения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="room_number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>№ помещения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="floor_number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>№ этажа</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="plan_number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>№ на плане</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="room_area" type="xsd:decimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Площадь (кв.м.)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="purpose" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/67/items">Назначение помещения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="transfer_deadline" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Срок передачи застройщиком объекта</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="guarantee_period" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Гарантийный срок на объект долевого строительства</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="date_become_oks" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата преобразования в ОКС</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cad_number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Объекту присвоен кадастровый номер</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="right_numbers" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Зарегистрованы права</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="right_number" type="RegisteredRight" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Зарегистрировано право</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="text_description" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Текстовое описание помещения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="floorNumber">
+		<xsd:annotation>
+			<xsd:documentation>№ этажа</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="number" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>№ этажа</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="DepositInfo">
+		<xsd:annotation>
+			<xsd:documentation>Слова о нахождении в залоге в соответствии с п.138 Приказа от 16.12.2015 № 943</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="deposit_info" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Слова о нахождении в залоге в соответствии с п.138 Приказа от 16.12.2015 № 943</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="RegisteredRight">
+		<xsd:annotation>
+			<xsd:documentation>Зарегистрировано право</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="right_number" type="RightRecordNumber">
+				<xsd:annotation>
+					<xsd:documentation>Номер государственной регистрации права</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="registration_date" type="dateTimeWithUserTZ">
+				<xsd:annotation>
+					<xsd:documentation>Дата государственной  регистрации вещного права</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+</xsd:schema>

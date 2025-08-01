@@ -1,0 +1,4870 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="commonSimpleTypes.xsd"/>
+	<xsd:include schemaLocation="tRecordInfo_v02.xsd"/>
+	<xsd:include schemaLocation="tCad_number_v01.xsd"/>
+	<xsd:include schemaLocation="tLevel_v02.xsd"/>
+	<xsd:include schemaLocation="tCad_work_v02.xsd"/>
+	<xsd:include schemaLocation="tRight_holders_v02.xsd"/>
+	<xsd:include schemaLocation="Commons_exp_v02.xsd"/>
+	<xsd:include schemaLocation="tInfo_v02.xsd"/>
+	<xsd:include schemaLocation="tEntity_Spatial_v01.xsd"/>
+	<xsd:include schemaLocation="tOldNumbers_exp_v02.xsd"/>
+	<xsd:complexType name="LandRecordExp">
+		<xsd:annotation>
+			<xsd:documentation>Запись о земельном участке</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="record_info" type="RecordInfo">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о записи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="object" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Общие сведения об объекте недвижимости</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="common_data" type="objectTypeExp">
+							<xsd:annotation>
+								<xsd:documentation>Общие сведения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="formation_method" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/97/items">Способ образования земельного участка</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="subtype" type="Dict" minOccurs="1">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/118/items">Вид земельного участка</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="date_removed_cad_account" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Срок снятия с ГКУ (5 лет или 3 года)</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:choice>
+									<xsd:element name="form_land_state_not_differenntiated" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Земельный участок образован из земель или земельного участка, государственная собственность на которые не разграничена (5 лет)</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="name_authority" type="MultiLiner" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Наименование уполномоченного органа</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="date_remove" type="xsd:date">
+													<xsd:annotation>
+														<xsd:documentation>Дата снятия с учета</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="withdrawal_state_munic_needs" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Земельный участок образован на основании решения об изъятии земельного участка и (или) расположенного на нем объекта недвижимости для государственных или муниципальных нужд (3 года)</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="decision_attribute" type="DocumentRequisitesExp" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Реквизиты решения об изъятии</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="survey_project_attribute" type="DocumentRequisitesExp" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Реквизиты проекта межевания</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="survey_project_num" type="xsd:string" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Учетный номер проекта межевания</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="person" type="RightHolderExp" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Cведения о лице, на основании заявления которого осуществлен государственный кадастровый учет таких земельных участков</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="date_remove" type="xsd:date">
+													<xsd:annotation>
+														<xsd:documentation>Дата снятия с учета</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:choice>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="reg_date_by_doc" type="xsd:date" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Дата постановки по документу</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="apartment_building" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о создании (эксплуатации) на земельном участке наемного дома</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="purpose_hired_home" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/127/items">Назначение участка под наемный дом</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="use_apart_build" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/119/items">Вид использования наемного дома</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="basis_hired_house" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Основание создания наемного дома</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:choice>
+									<xsd:element name="act">
+										<xsd:annotation>
+											<xsd:documentation>Акт о предоставлении</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="underlying_doc" type="DocumentRequisitesExp">
+													<xsd:annotation>
+														<xsd:documentation>Документ-основание</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="contract">
+										<xsd:annotation>
+											<xsd:documentation>Договор</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="underlying_doc" type="DocumentRequisitesExp">
+													<xsd:annotation>
+														<xsd:documentation>Документ основание
+</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="contractors" type="Contractors">
+													<xsd:annotation>
+														<xsd:documentation>Стороны договора</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="decision_owner">
+										<xsd:annotation>
+											<xsd:documentation>Решение собственника</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="underlying_docs" type="DocumentRequisitesExp">
+													<xsd:annotation>
+														<xsd:documentation>Документ основание
+</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="contract_owner">
+										<xsd:annotation>
+											<xsd:documentation>Договор собственника</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="underlying_doc" type="DocumentRequisitesExp">
+													<xsd:annotation>
+														<xsd:documentation>Документ основание
+</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="contractors" type="Contractors">
+													<xsd:annotation>
+														<xsd:documentation>Стороны договора</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:choice>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_links" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Связь с кадастровыми номерами</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="ascendant_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Земельные участки, из которых образован земельный участок</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="ascendant_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Земельный участок, из которого образован земельный участок</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="descendant_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Земельные участки, образованные из данного земельного участка</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="descendant_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Земельный участок, образованный из данного земельного участка</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="provided_paths_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Земельные участки, посредством которых обеспечивается проход или проезд</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="provided_path_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Земельный участок, посредством которого обеспечивается проход или проезд</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="included_objects" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимости, расположенные на земельном участке</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="included_object" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Объект недвижимости, расположенный на земельном участке</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="facility_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Предприятие как имущественный комплекс</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="old_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="old_number" type="OldNumbers" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ранее присвоенный номер</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="common_land" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Единое землепользование (устаревшее)</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:choice>
+									<xsd:element name="common_land_cad_number" type="CadNumber">
+										<xsd:annotation>
+											<xsd:documentation>Кадастровый номер единого землепользования (если вид ЗУ = Обособленный или Условный)</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="common_land_parts">
+										<xsd:annotation>
+											<xsd:documentation>Состав единого землепользования</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="included_cad_numbers">
+													<xsd:annotation>
+														<xsd:documentation>Кадастровые номера объектов недвижимости, входящих в состав единого землепользования (если вид ЗУ = Единое землепользование)</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:sequence>
+															<xsd:element name="included_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+																<xsd:annotation>
+																	<xsd:documentation>Кадастровый номер объекта недвижимости, входящего в состав единого землепользования
+</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:sequence>
+													</xsd:complexType>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:choice>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="params" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Характеристики земельного участка</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="category" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Категория</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="type" type="Dict">
+										<xsd:annotation>
+											<xsd:documentation source="http://10.128.21.10/catalogs/38/items">Вид категории</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="underlying_docs" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Документы основания</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:sequence>
+												<xsd:element name="underlying_doc" type="DocumentRequisitesExp" minOccurs="0" maxOccurs="unbounded">
+													<xsd:annotation>
+														<xsd:documentation>Документ основания</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:sequence>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="permitted_use" type="AllowedUseExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Разрешенное использование</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="permittes_uses_grad_reg" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Разрешенные использования по градостроительному  регламенту</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="reg_numb_border" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Реестровый номер границы</xsd:documentation>
+										</xsd:annotation>
+										<xsd:simpleType>
+											<xsd:restriction base="xsd:string">
+												<xsd:minLength value="1"/>
+												<xsd:maxLength value="50"/>
+											</xsd:restriction>
+										</xsd:simpleType>
+									</xsd:element>
+									<xsd:element name="land_use" type="Dict" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation source="http://10.128.21.10/catalogs/148/items">По классификатору</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="area" type="LandArea" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Площадь</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="common_property" type="xsd:boolean" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Общее имущество собственников помещений здания, расположенного на ЗУ</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="address_location" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Адрес (местоположение)</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="address_type" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/134/items">Тип адреса</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="address" type="AddressMainExp">
+							<xsd:annotation>
+								<xsd:documentation>Адрес</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="rel_position" type="LocationByARefPoint" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Местоположение относительно ориентира
+</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_works" type="CadWorks" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Кадастровые работы</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="zones_and_boundaries" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о расположении земельного участка в границах зон, территорий</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="special_economic_boundary" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о расположении земельного участка в границах особой экономической зоны, территории опережающего социально-экономического развития, зоны территориального развития в Российской Федерации, игорной зоны</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="special_economic_boundaries" type="GameZoneExp" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Зона (территория)</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="special_use_boundaries" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о расположении земельного участка полностью или частично в границах зоны с особыми условиями использования территории или территории объекта культурного наследия</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="special_use_boundary" type="SpecialZones" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Зона</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="guarded_natural_boundaries" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о расположении земельного участка в границах особо охраняемой природной территории, охотничьих угодий, лесничеств</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="guarded_natural_boundary" type="NaturalZones" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Территория</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="survey_boundaries" type="BoundariesZonesDataExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Условный номер земельного участка и Сведения о расположении земельного участка в границах территории в отношении которой утвержден проект межевания</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="natural_objects" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Природные объекты</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="forests" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Лесные объекты</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="forest" type="Forest" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Лесной объект</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="waters" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Водные объекты</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="water" type="Water" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Водный объект</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="other_natural_objects" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Другие объекты</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="other_natural_object" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Другой объект</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:annotation>
+												<xsd:documentation/>
+											</xsd:annotation>
+											<xsd:all>
+												<xsd:element name="other_object_name" type="xsd:string" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Наименование</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="other_object_purpose" type="xsd:string" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Назначение
+</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="government_land_supervision" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Государственный земельный надзор</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="supervision_events" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Надзорные мероприятия</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="supervision_event" type="Supervision_eventExp" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Надзорное мероприятие
+</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="costs" type="CostsExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о кадастровой стоимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="object_parts" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о частях земельного участка</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="object_part" type="LandParts" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о части земельного участка</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="object_part_records" type="PartRecordInfo" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Реестровые номера частей объекта</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="unregistered_rights" type="UnregisteredRightsExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Незарегистрированные права</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="restrictions_encumbrances" type="RestrictionsEncumbrancesExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Незарегистрированные  ограничения и обременения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="contours_location" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Описание местоположения  земельного участка</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="contours" type="Contours" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Контуры</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="borders" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Дополнительные сведения о границах</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="border" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Граница</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="by_definition" type="Border">
+													<xsd:annotation>
+														<xsd:documentation>Граница по описанию</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="land_disput" type="LandDisputeExp" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Земельный спор</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="registry_error" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о содержании реестровой ошибки</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="find_date" type="xsd:date">
+										<xsd:annotation>
+											<xsd:documentation>Дата выявления реестровой ошибки</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="wait_date" type="xsd:date">
+										<xsd:annotation>
+											<xsd:documentation>Дата окончания контрольного срока</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="additional_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дополнительные сведения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:sequence>
+						<xsd:element name="additional_data" type="InfoExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Дополнительная информация</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="dated_info" form="qualified" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Устаревшие сведения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="survey_works" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Землеустроительные работы</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="survey_work" type="Survey_work" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Землеустроительные работы</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="additional_name" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Дополнительное наименование</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="declared_area" type="xsd:decimal" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Декларированная площадь</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="definition_cost" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Определение кадастровой стоимости</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="valuation_group" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Оценочная группа</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:choice>
+									<xsd:element name="group01">
+										<xsd:annotation>
+											<xsd:documentation source="http://10.128.21.10/catalogs/153/items">Земли сельскохозяйственного назначения (кроме СОД)</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="group_name" type="Dict">
+													<xsd:annotation>
+														<xsd:documentation source="http://10.128.21.10/catalogs/153/items">Группа</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="group02">
+										<xsd:annotation>
+											<xsd:documentation source="http://10.128.21.10/catalogs/153/items">Земли сельскохозяйственного назначения (СОД)</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="group_name" type="Dict">
+													<xsd:annotation>
+														<xsd:documentation source="http://10.128.21.10/catalogs/153/items">Тип СОД</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="name_sod" type="xsd:string" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Наименование СОД</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="group03">
+										<xsd:annotation>
+											<xsd:documentation source="http://10.128.21.10/catalogs/153/items">Земли населенных пунктов</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="group_name" type="Dict">
+													<xsd:annotation>
+														<xsd:documentation source="http://10.128.21.10/catalogs/153/items">Разрешенное использование</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="group04">
+										<xsd:annotation>
+											<xsd:documentation source="http://10.128.21.10/catalogs/153/items">Земли промышленности</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="group_name" type="Dict">
+													<xsd:annotation>
+														<xsd:documentation source="http://10.128.21.10/catalogs/153/items">Группа</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="group05">
+										<xsd:annotation>
+											<xsd:documentation source="http://10.128.21.10/catalogs/153/items">Земли особо охраняемых территорий и объектов</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="group_name" type="Dict">
+													<xsd:annotation>
+														<xsd:documentation source="http://10.128.21.10/catalogs/153/items">Группа</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="group06">
+										<xsd:annotation>
+											<xsd:documentation source="http://10.128.21.10/catalogs/153/items">Земли лесного фонда</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="name_frorestry" type="xsd:string">
+													<xsd:annotation>
+														<xsd:documentation>Наименование лесхоза</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="group07">
+										<xsd:annotation>
+											<xsd:documentation source="http://10.128.21.10/catalogs/153/items">Земли водного фонда</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="group_name" type="Dict">
+													<xsd:annotation>
+														<xsd:documentation source="http://10.128.21.10/catalogs/153/items">Группа</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="proper_group_name" type="Dict">
+													<xsd:annotation>
+														<xsd:documentation source="http://10.128.21.10/catalogs/153/items">Соответствующая группа</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:choice>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="calculation_couse" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/154/items">Основание определения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="calculation_results" type="CalculationResultsExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Расчет кадастровой стоимости</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="actual_unverified_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Актуальные незасвидетельствованные сведения ГКН</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="category" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Категория</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="type" type="Dict">
+										<xsd:annotation>
+											<xsd:documentation source="http://10.128.21.10/catalogs/38/items">Вид категории</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="underlying_docs" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Документы основания</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:sequence>
+												<xsd:element name="underlying_doc" type="DocumentRequisitesExp" minOccurs="0" maxOccurs="unbounded">
+													<xsd:annotation>
+														<xsd:documentation>Документ основания
+</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:sequence>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="permitted_use" type="AllowedUseExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Разрешенное использование</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="area" type="LandArea" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Площадь</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="egrp_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения ЕГРП</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="ascendant_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Земельные участки, из которых образован земельный участок</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="ascendant_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Земельный участок, из которого образован земельный участок</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="descendant_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Земельные участки, образованные из данного земельного участка</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="descendant_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Земельный участок, образованный из данного земельного участка</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="included_objects" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимости, расположенные на земельном участке</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="included_object" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Объект недвижимости, расположенный на земельном участке</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="address" type="AddressMainExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Адрес</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="old_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="old_number" type="OldNumbers" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ранее присвоенный номер</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="prev_conditional_number" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Предыдущий кадастровый (условный) номер</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="next_conditional_number" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Последующий кадастровый (условный) номер</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="ConstructionRecordExp">
+		<xsd:annotation>
+			<xsd:documentation>Запись о сооружении</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="record_info" type="RecordInfo">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о записи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="object" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Общие сведения об объекте недвижимости</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="common_data" type="objectTypeExp">
+							<xsd:annotation>
+								<xsd:documentation>Общие сведения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="formation_method" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/125/items">Способ образования объекта</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_links" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Связь с кадастровыми номерами</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="ascendant_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимости, из которых образован объект недвижимости</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="ascendant_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Объект недвижимости, из которого образован объект недвижимости</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="descendant_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимости, образованные из данного объекта недвижимости</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="descendant_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Объект недвижимости, образованный из данного объекта недвижимости</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="land_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Земельные участки, в пределах которых расположено сооружение</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="land_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Земельный участок, в пределах которого  расположено здание</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="room_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Помещения, расположенные в сооружении</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="room_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Помещение, расположенное в здании</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="car_parking_space_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Машино-места, расположенные в сооружении</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="car_parking_space_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Машино-место, расположенное в сооружении</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="intersected_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Здания, пересекающие контур сооружения</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="intersected_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Здание, пересекающее контур здания</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="facility_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Предприятие как имущественный комплекс</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="united_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Единый недвижимый комплекс</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="old_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="old_number" type="OldNumbers" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ранее присвоенный номер</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="params" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Характеристики сооружения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="base_parameter" type="BaseParameter" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Основная характеристика</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="floors" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Количество этажей (в том числе подземных)</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="underground_floors" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>В том числе подземных этажей</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="purpose" type="xsd:string" minOccurs="1">
+							<xsd:annotation>
+								<xsd:documentation>Назначение</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="name" type="MultiLiner" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Наименование</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="year_commisioning" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Год ввода в эксплуатацию</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="year_built" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Год завершения строительства</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="permitted_uses" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Вид(ы) разрешенного использования</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="permitted_use" type="PermittedUse" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Вид разрешенного использования</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="address_location" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Адрес (местоположение)</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="address_type" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/134/items">Тип адреса</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="address" type="AddressMainExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Адрес</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="locations" type="ConstructionLocations" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Местоположение линейного сооружения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_works" type="CadWorks" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation> Кадастровые работы</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="costs" type="CostsExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о кадастровой стоимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cultural_heritage" type="CulturalHeritageExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о включении объекта недвижимости в единый государственный реестр объектов культурного наследия (памятников истории и культуры) народов Российской Федерации</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="object_parts" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о частях сооружения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:sequence>
+						<xsd:element name="object_part" type="ConstrParts" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о части сооружения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="object_part_records" type="PartRecordInfo" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Реестровые номера частей объекта</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="restrictions_encumbrances" type="RestrictionsEncumbrancesExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Незарегистрированные ограничения и обременения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="unregistered_rights" type="UnregisteredRightsExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Незарегистрированные права</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="contours" type="Contours" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Описание местоположения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="additional_contour_location" type="AdditionalContourLocation" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дополнительное описание местоположения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="additional_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дополнительные сведения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:sequence>
+						<xsd:element name="additional_data" type="InfoExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Дополнительная информация</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="dated_info" type="Oks_dated_infoExp" form="qualified" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Устаревшие сведения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="actual_unverified_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Актуальные незасвидетельствованные сведения ГКН</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="base_parameter" type="BaseParameter" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Основная характеристика</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="purpose" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Назначение</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="name" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Наименование</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="floors" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Количество этажей (в том числе подземных)</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="underground_floors" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Количество подземных этажей</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="egrp_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения ЕГРП</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="land_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Земельный участок, в пределах которого расположено здание
+</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="land_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Земельный участок, в пределах которого  расположено здание
+</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="address" type="AddressMainExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Адрес</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="built_up_area_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание площади застройки</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="volume_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание объема</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="extension_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание протяженности</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="depth_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание глубины</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="occurence_depth_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание глубины залегания</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="height_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание высоты</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="additional_areas_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание дополнительных площадей</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="old_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="old_number" type="OldNumbers" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ранее присвоенный номер</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="prev_conditional_number" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Предыдущий кадастровый (условный) номер</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="next_conditional_number" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Последующий кадастровый (условный) номер</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="BuildRecordExp">
+		<xsd:annotation>
+			<xsd:documentation>Запись о здании</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="record_info" type="RecordInfo">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о записи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="object" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Общие сведения о здании</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="common_data" type="objectTypeExp">
+							<xsd:annotation>
+								<xsd:documentation>Общие сведения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="formation_method" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/125/items">Способ образования объекта
+</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_links" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Связь с кадастровыми номерами</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="ascendant_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимости, из которых образован объект недвижимости
+</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="ascendant_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Объект недвижимости, из которого образован объект недвижимости
+</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="descendant_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимости, образованные из данного объекта недвижимости</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="descendant_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Объект недвижимости, образованный из данного объекта недвижимости
+</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="land_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Земельный участок, в пределах которого расположено здание</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="land_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Земельный участок, в пределах которого  расположено здание
+</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="room_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Помещения, расположенные в здании</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="room_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Помещение, расположенное в здании
+</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="car_parking_space_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Машино-места, расположенные в здании</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="car_parking_space_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Машино-место, расположенное в здании
+</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="intersected_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Здания, пересекающие контур здания</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="intersected_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Здание, пересекающее контур здания
+</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="facility_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Предприятие как имущественный комплекс</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="united_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Единый недвижимый комплекс</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="old_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="old_number" type="OldNumbers" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ранее присвоенный номер
+</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="params" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Характеристики здания</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="area" type="xsd:decimal" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Площадь в кв.метрах</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="materials" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Материалы наружных стен</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="material" type="Material" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Материал наружных стен</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="floors" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Количество этажей (в том числе подземных)</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="underground_floors" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Количество подземных этажей</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="purpose" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/66/items">Назначение здания</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="name" type="MultiLiner" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Наименование здания</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="year_built" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Год завершения строительства</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="year_commisioning" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Год ввода в эксплуатацию</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="permitted_uses" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Вид(ы) разрешенного использования
+</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="permitted_use" type="PermittedUse" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Вид разрешенного использования</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="address_location" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Адрес (местоположение)</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="address_type" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/134/items">Тип адреса</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="address" type="AddressMainExp">
+							<xsd:annotation>
+								<xsd:documentation>Адрес</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="location" type="locationOks" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Местоположение</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_works" type="CadWorks" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Кадастровые работы</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="costs" type="CostsExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о кадастровой стоимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="object_parts" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о частях здания</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:sequence>
+						<xsd:element name="object_part" type="BuildParts" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о части здания</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="object_part_records" type="PartRecordInfo" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Реестровые номера частей объекта</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cultural_heritage" type="CulturalHeritageExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о включении объекта недвижимости в единый государственный реестр объектов культурного наследия (памятников истории и культуры) народов Российской Федерации</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="unregistered_rights" type="UnregisteredRightsExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Незарегистрированные права</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="restrictions_encumbrances" type="RestrictionsEncumbrancesExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Незарегистрированные ограничения и обременения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="contours" type="Contours" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Описание местоположения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="additional_contour_location" type="AdditionalContourLocation" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дополнительное описание местоположения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="additional_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дополнительные сведения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:sequence>
+						<xsd:element name="additional_data" type="InfoExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Дополнительная информация</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="dated_info" type="Oks_dated_infoExp" form="qualified" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Устаревшие сведения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="definition_cost" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Определение кадастровой стоимости</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="calculation_couse" type="Dict">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/155/items">Основание определения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="calculation_results" type="CalculationResultsExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Расчет кадастровой стоимости</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="actual_unverified_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Актуальные незасвидетельствованные сведения ГКН</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="area" type="xsd:decimal" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Площадь</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="purpose" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/66/items">Назначение здания</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="name" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Наименование здания</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="floors" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Количество этажей (в том числе подземных)</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="underground_floors" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Количество подземных этажей</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="egrp_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения ЕГРП</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="land_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Земельный участок, в пределах которого расположено здание</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="land_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Земельный участок, в пределах которого  расположено здание</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="address" type="AddressMainExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Адрес</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="old_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="old_number" type="OldNumbers" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ранее присвоенный номер</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="prev_conditional_number" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Предыдущий кадастровый (условный) номер</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="next_conditional_number" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Последующий кадастровый (условный) номер</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="RoomRecordExp">
+		<xsd:annotation>
+			<xsd:documentation>Запись о помещении</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="record_info" type="RecordInfo">
+				<xsd:annotation>
+					<xsd:documentation>Сведение о записи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="object" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Общие сведения об объекте недвижимости</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="common_data" type="objectTypeExp">
+							<xsd:annotation>
+								<xsd:documentation>Общие сведения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="formation_method" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/125/items">Способ образования объекта</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_links" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Связь с кадастровыми номерами</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="ascendant_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимости, из которых образован объект недвижимости</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="ascendant_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Объект недвижимости, из которого образован объект недвижимости
+</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="descendant_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимости, образованные из данного объекта недвижимости</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="descendant_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Объект недвижимости, образованный из данного объекта недвижимости
+</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="parent_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Здание (сооружение), в котором расположено помещение</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="facility_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Предприятие как имущественный комплекс</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="united_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Единый недвижимый комплекс</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="old_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="old_number" type="OldNumbers" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ранее присвоенный номер</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="parent_room_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Кадастровый номер помещения, в котором расположена комната</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="params" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Характеристики помещения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="area" type="xsd:decimal" minOccurs="1">
+							<xsd:annotation>
+								<xsd:documentation>Площадь в кв.метрах</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="permitted_uses" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Вид(ы) разрешенного использования помещения</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="permitted_use" type="PermittedUse" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Вид разрешенного использования помещения</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="name" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Наименование помещения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="purpose" type="Dict" minOccurs="1">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/67/items"> Назначение помещения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="type" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/68/items">Вид жилого помещения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="common_property" type="xsd:boolean" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Общее имущество собственников помещений в здании</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="service" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Помещение вспомогательного использования, относится к имуществу общего пользования в многоквартирном доме или предназначено для обслуживания всех остальных помещений в здании, сооружении</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="special_type" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/133/items">Вид жилого помещения специализированного жилищного фонда
+</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="address_room" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Адрес помещения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="address" type="AddressOksLocationExp" minOccurs="1">
+							<xsd:annotation>
+								<xsd:documentation>Адрес</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="room_number" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Номер комнаты в квартире</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_works" type="CadWorks" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Кадастровые работы</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="location_in_build" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Описание местоположения в здании</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:sequence>
+						<xsd:element name="level" type="Level" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Уровень</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="costs" type="CostsExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о кадастровой стоимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cultural_heritage" type="CulturalHeritageExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о включении объекта недвижимости в единый государственный реестр объектов культурного наследия (памятников истории и культуры) народов Российской Федерации</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="unregistered_rights" type="UnregisteredRightsExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Незарегистрированные права</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="restrictions_encumbrances" type="RestrictionsEncumbrancesExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Незарегистрированные ограничения и обременения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="object_parts" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о частях помещения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:sequence>
+						<xsd:element name="object_part" type="RoomParts" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о части помещения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="object_part_records" type="PartRecordInfo" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Реестровые номера частей объекта</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="additional_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дополнительные сведения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:sequence>
+						<xsd:element name="additional_data" type="InfoExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Дополнительная информация</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="dated_info" type="Oks_dated_infoExp" form="qualified" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Устаревшие сведения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="definition_cost" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Определение кадастровой стоимости</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="calculation_couse" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/155/items">Основание определения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="calculation_results" type="CalculationResultsExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Расчет кадастровой стоимости</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="actual_unverified_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Актуальные незасвидетельствованные сведения ГКН</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="area" type="xsd:decimal" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Площадь</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="purpose" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/67/items"> Назначение помещения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="type" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/68/items">Вид жилого помещения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="name" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Наименование помещения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="egrp_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения ЕГРП</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="parent_room_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Кадастровый номер помещения, в котором расположена комната</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="parent_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Здание (сооружение), в котором расположено помещение</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="address" type="AddressMainExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Адрес</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="old_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="old_number" type="OldNumbers" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ранее присвоенный номер</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="prev_conditional_number" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Предыдущий кадастровый (условный) номер</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="next_conditional_number" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Последующий кадастровый (условный) номер</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="CarParkingSpaceRecordExp">
+		<xsd:annotation>
+			<xsd:documentation>Запись о машино-месте</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="record_info" type="RecordInfo">
+				<xsd:annotation>
+					<xsd:documentation>Сведение о записи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="object">
+				<xsd:annotation>
+					<xsd:documentation>Общие сведения об объекте недвижимости</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="common_data" type="objectTypeExp">
+							<xsd:annotation>
+								<xsd:documentation>Общие сведения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="formation_method" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/125/items">Способ образования объекта
+</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_links" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Связь с кадастровыми номерами</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="ascendant_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимости, из которых образован объект недвижимости</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="ascendant_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Объект недвижимости, из которого образован объект недвижимости</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="descendant_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимости, образованные из данного объекта недвижимости</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="descendant_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Объект недвижимости, образованный из данного объекта недвижимости</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="parent_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Здание (сооружение), в котором расположено машино-место</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="facility_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Предприятие как имущественный комплекс</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="united_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Единый недвижимый комплекс</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="old_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="old_number" type="OldNumbers" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ранее присвоенный номер</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="params">
+				<xsd:annotation>
+					<xsd:documentation>Характеристики машино-места</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="area" type="xsd:decimal">
+							<xsd:annotation>
+								<xsd:documentation>Площадь в кв.метрах</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="address_room">
+				<xsd:annotation>
+					<xsd:documentation>Адрес машино-места</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="address" type="AddressOksLocationExp">
+							<xsd:annotation>
+								<xsd:documentation>Адрес</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_works" type="CadWorks" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Кадастровые работы</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="location_in_build" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Описание местоположения в здании, сооружении</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="level" type="Level">
+							<xsd:annotation>
+								<xsd:documentation>Уровень</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="specific_location" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Описание местоположения машино-места</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="specific_mark_distances">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о расстояниях от специальных меток до характерных точек границ машино-места</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="specific_mark_distance" type="SpecificMarkDistance" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Расстояние от специальной метки до характерной точки</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="character_point_distances">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о расстояниях между характерными точками границ машино-места</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="character_point_distance" type="CharacterPointDistance" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Расстояние от точки до точки</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="specific_mark_location" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о координатах специальных меток</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="sk_code" type="Dict">
+										<xsd:annotation>
+											<xsd:documentation source="http://10.128.21.10/catalogs/139/items">Система координат по справочнику</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="specific_marks" type="SpecificMarks">
+										<xsd:annotation>
+											<xsd:documentation>Специальные метки</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="room_location" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание местопложения помещения, в границах которого расположено машино-место</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="sk_code" type="Dict">
+										<xsd:annotation>
+											<xsd:documentation source="http://10.128.21.10/catalogs/139/items">Система координат по справочнику</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="room_character_points" type="RoomCharacterPoints">
+										<xsd:annotation>
+											<xsd:documentation>Характерные точки границ помещения</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="costs" type="CostsExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о кадастровой стоимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="unregistered_rights" type="UnregisteredRightsExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Незарегистрированные права</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="restrictions_encumbrances" type="RestrictionsEncumbrancesExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Незарегистрированные ограничения и обременения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="additional_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дополнительные сведения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:sequence>
+						<xsd:element name="additional_data" type="InfoExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Дополнительная информация</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="definition_cost" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Определение кадастровой стоимости</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="calculation_couse" type="Dict">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/155/items">Основание определения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="calculation_results" type="CalculationResultsExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Расчет кадастровой стоимости</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="PropertyComplexRecordExp">
+		<xsd:annotation>
+			<xsd:documentation>Запись о предприятии</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="record_info" type="RecordInfo">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о записи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="object">
+				<xsd:annotation>
+					<xsd:documentation>Общие сведения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="common_data" type="objectTypeExp">
+							<xsd:annotation>
+								<xsd:documentation>Общие сведения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_links" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Связь с кадастровыми номерами</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="included_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимости, входящие в состав предприятия как имущественный комплекс</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="included_cad_number" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Объект недвижимости, входящий в состав предприятия, как имущественного комплекса</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="property_cad_number" type="CadNumber">
+													<xsd:annotation>
+														<xsd:documentation>Кадастровый номер ОН</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="property_right" type="xsd:string" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Имущественное право</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="included_property_rights" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Ссылки на вещные права ОН, который входит в состав ПИК</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:sequence>
+															<xsd:element name="included_property_right" type="RightRecordNumber" minOccurs="0" maxOccurs="unbounded">
+																<xsd:annotation>
+																	<xsd:documentation>Ссылка на вещные права ОН, который входит в состав ПИК</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:sequence>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="included_property_restricts" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Ссылки на ограничения права ОН, который входит в состав ПИК</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:sequence>
+															<xsd:element name="included_property_restrict" type="RestrictRecordNumber" minOccurs="0" maxOccurs="unbounded">
+																<xsd:annotation>
+																	<xsd:documentation>Ссылка на ограничения права ОН, который входит в состав ПИК</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:sequence>
+													</xsd:complexType>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="no_links" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимого имущества отсутствуют</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="old_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="old_number" type="OldNumbers" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ранее присвоенный номер</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="params">
+				<xsd:annotation>
+					<xsd:documentation>Характеристики предприятия</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="name" type="MultiLiner">
+							<xsd:annotation>
+								<xsd:documentation>Наименование предприятия как имущественного комплекса</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="purpose" type="xsd:string">
+							<xsd:annotation>
+								<xsd:documentation>Назначение предприятия как имущественного комплекса</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="address" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation> Адрес</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="address" type="AddressMainExp">
+							<xsd:annotation>
+								<xsd:documentation>Адрес</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="location" type="locationOks" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Местоположение</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cost_info" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о стоимости</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="cost" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Стоимость</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="cost_value" type="PositiveDecimal" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Стоимость (руб.)</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="documents_confirm_structure_cost">
+										<xsd:annotation>
+											<xsd:documentation>Документы основания</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:choice>
+												<xsd:element name="doc_requisites">
+													<xsd:annotation>
+														<xsd:documentation>Реквизиты документов, удостоверяющих состав предприятия и его стоимость</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:all>
+															<xsd:element name="doc_requisites">
+																<xsd:annotation>
+																	<xsd:documentation>Реквизиты документов, удостоверяющих состав предприятия и его стоимость</xsd:documentation>
+																</xsd:annotation>
+																<xsd:complexType>
+																	<xsd:sequence>
+																		<xsd:element name="doc_requisite" type="DocumentRequisitesExp" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Реквизиты документа, удостоверяющего состав предприятия и его стоимость</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:complexType>
+															</xsd:element>
+														</xsd:all>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="right_establish_documents">
+													<xsd:annotation>
+														<xsd:documentation>Правоустанавливающие документы</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:all>
+															<xsd:element name="right_establish_documents">
+																<xsd:annotation>
+																	<xsd:documentation>Правоустанавливающие документы</xsd:documentation>
+																</xsd:annotation>
+																<xsd:complexType>
+																	<xsd:sequence>
+																		<xsd:element name="doc_requisite" type="DocumentRequisitesExp" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Реквизиты документа, удостоверяющих состав предприятия и его стоимость</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:complexType>
+															</xsd:element>
+														</xsd:all>
+													</xsd:complexType>
+												</xsd:element>
+											</xsd:choice>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="additional_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дополнительные сведения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:sequence>
+						<xsd:element name="additional_data" type="InfoExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Дополнительная информация</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="UnifiedRealEstateComplexRecordExp">
+		<xsd:annotation>
+			<xsd:documentation>Запись о едином недвижимом комплексе</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="record_info" type="RecordInfo">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о записи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="object">
+				<xsd:annotation>
+					<xsd:documentation>Общие сведения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="common_data" type="objectTypeExp">
+							<xsd:annotation>
+								<xsd:documentation>Общие сведения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_links" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Связь с кадастровыми номерами</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="land_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Земельный участок, если входящие в состав единого недвижимого комплекса объекты недвижимости расположены на одном земельном участке</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="included_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимости, входящие в состав единого недвижимого комплекса</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="included_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Объекта недвижимости, входящий в состав единого недвижимого комплекса</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="facility_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Предприятие как имущественный комплекс</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="old_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="old_number" type="OldNumbers" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ранее присвоенный номер</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="params">
+				<xsd:annotation>
+					<xsd:documentation>Характеристики</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="purpose" type="xsd:string">
+							<xsd:annotation>
+								<xsd:documentation>Назначение</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="name" type="MultiLiner" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Наименование</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="address_location" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Адрес (местоположение)</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="address_type" type="Dict">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/134/items">Тип адреса</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="address" type="AddressMainExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Адрес</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="locations" type="ConstructionLocations" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Местоположение линейного сооружения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_works" type="CadWorks" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Кадастровые работы</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="costs" type="CostsExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о кадастровой стоимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="additional_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дополнительные сведения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:sequence>
+						<xsd:element name="additional_data" type="InfoExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Дополнительная информация</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="ObjectUnderConstructionRecordExp">
+		<xsd:annotation>
+			<xsd:documentation>Запись об объекте незавершенного строительства</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="record_info" type="RecordInfo">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о записи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="object" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Общие сведения об объекте недвижимости</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="common_data" type="objectTypeExp">
+							<xsd:annotation>
+								<xsd:documentation>Общие сведения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="formation_method" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/125/items">Способ образования объекта</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_links" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Связь с кадастровыми номерами</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="ascendant_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимости, из которых образован объект недвижимости</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="ascendant_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Объект недвижимости, из которого образован объект недвижимости</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="descendant_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Объекты недвижимости, образованные из данного объекта недвижимости</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="descendant_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Объект недвижимости, образованный из данного объекта недвижимости</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="land_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Земельные участки, в пределах которых расположен объект</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="land_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Земельный участок, в пределах которого  расположен объект</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="intersected_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Здания, пересекающие контур объекта незавершенного строительства</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="intersected_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Здание, пересекающее контур объекта незавершенного строительства</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="facility_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Предприятие как имущественный комплекс</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="united_cad_number" type="CadNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Единый недвижимый комплекс</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="old_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="old_number" type="OldNumbers" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ранее присвоенный номер</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="params" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Характеристики объекта незавершенного строительства</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="base_parameter" type="BaseParameter" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Проектируемое значение основной характеристики</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="degree_readiness" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Степень готовности объекта незавершенного строительства в процентах</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="purpose" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Проектируемое назначение</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="name" type="MultiLiner" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Наименование</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="address_location" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Адрес (местоположение)</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="address_type" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/134/items">Тип адреса</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="address" type="AddressMainExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Адрес</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="locations" type="ConstructionLocations" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Местоположение линейного сооружения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="cad_works" type="CadWorks" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation> Кадастровые работы</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="costs" type="CostsExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о кадастровой стоимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="restrictions_encumbrances" type="RestrictionsEncumbrancesExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Незарегистрированные ограничения и обременения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="unregistered_rights" type="UnregisteredRightsExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Незарегистрированные права</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="contours" type="Contours" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Описание местоположения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="additional_contour_location" type="AdditionalContourLocation" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дополнительное описание местоположения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="additional_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дополнительные сведения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:sequence>
+						<xsd:element name="additional_data" type="InfoExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Дополнительная информация</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="dated_info" type="Oks_dated_infoExp" form="qualified" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Устаревшие сведения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="actual_unverified_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Актуальные незасвидетельствованные сведения ГКН</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="base_parameter" type="BaseParameter" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Основная характеристика</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="purpose" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Проектируемое назначение</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="name" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Наименование</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="egrp_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения ЕГРП</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="land_cad_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Земельные участки, в пределах которого расположен объект недвижимости</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="land_cad_number" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Земельный участок, в пределах которого  объект недвижимости</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="address" type="AddressMainExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Адрес</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="degree_readiness_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание степени готовности объекта незавершенного строительства в процентах</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="built_up_area_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание площади застройки</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="volume_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание объема</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="extension_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание протяженности</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="depth_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание глубины</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="occurence_depth_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание глубины залегания</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="height_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание высоты</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="additional_areas_egrp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание дополнительных площадей</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="old_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="old_number" type="OldNumbers" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ранее присвоенный номер</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="prev_conditional_number" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Предыдущий кадастровый (условный) номер</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="next_conditional_number" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Последующий кадастровый (условный) номер</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<!--===-->
+	<xsd:complexType name="objectTypeExp">
+		<xsd:annotation>
+			<xsd:documentation>Общие сведения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="cad_number" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Кадастровый номер</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="quarter_cad_number" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Номер кадастрового квартала</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="type" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/124/items">Вид объекта недвижимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="temporary_info" type="xsd:boolean" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения носят временный характер</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="previously_posted" type="xsd:boolean" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Ранее учтенный</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="definition" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Обозначение</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="AllowedUseExp">
+		<xsd:annotation>
+			<xsd:documentation>Разрешенное использование</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="permitted_use_established" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Установленное разрешенное использование</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="by_document" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>По документу</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="land_use" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/57/items">По классификатору Росреестра</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="underlying_documents" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Документы-основание</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="underlying_document" type="DocumentRequisitesExp" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Документ-основание</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="land_use_mer" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/148/items">По классификатору Минэкономразвития</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="LandDisputeExp">
+		<xsd:annotation>
+			<xsd:documentation>Земельный спор</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="approoval_act_requisites" type="DocumentRequisitesExp">
+				<xsd:annotation>
+					<xsd:documentation>Реквизиты акта об утверждении карты-плана территории</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="dispute_date" type="xsd:date">
+				<xsd:annotation>
+					<xsd:documentation>Дата внесения сведений</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="dispute_cancel_date" type="xsd:date">
+				<xsd:annotation>
+					<xsd:documentation>Дата исключения сведений</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="number_contour" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Учетный номер контура</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="border" type="Border">
+				<xsd:annotation>
+					<xsd:documentation>Граница</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="BoundariesZonesDataExp">
+		<xsd:annotation>
+			<xsd:documentation>Проект межевания</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="survey_project_num" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Учетный номер проекта межевания территории</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="nominal_number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Условный номер земельного участка</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="decision_requisites" type="DocumentRequisitesExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Реквизиты решения об утверждении проекта межевания территории (схемы расположения земельного участка (земельных участков) на кадастровом плане территории)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="act_requisites" type="DocumentRequisitesExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Реквизиты акта об утверждении проекта межевания территории</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="CulturalHeritageExp">
+		<xsd:annotation>
+			<xsd:documentation>Культурное наследие</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="heritage_decisions">
+				<xsd:annotation>
+					<xsd:documentation>Реквизиты решений о включении,либо об отказе включить</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="heritage_decision" type="DocumentRequisitesExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Реквизиты решения о включении либо об отказе включить</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="included" type="xsd:boolean">
+				<xsd:annotation>
+					<xsd:documentation>Включен в реестр объектов культурного наследия или является выявленным объектом</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="reg_number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Регистрационный номер</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="kind_object" type="Dict">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/121/items">Вид объекта в едином государственном реестре объектов культурного наследия</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="name_object" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Наименование объекта в едином государственном реестре объектов культурного наследия</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="requirements_ensure" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Требования к сохранению, содержанию и использованию, обеспечению доступа</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="details_doc" type="DocumentRequisitesExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Реквизиты документа, на основании которого внесена запись об указанных требованиях</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="GameZoneExp">
+		<xsd:annotation>
+			<xsd:documentation>Игорные зоны</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="reg_numb_border" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Реестровый номер границы</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="view_borders_reg_obj" type="Dict">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/120/items">Вид объекта реестра границ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="solutions_details_rf" type="DocumentRequisitesExp">
+				<xsd:annotation>
+					<xsd:documentation>Реквизиты решений Правительства РФ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="SpecialZones">
+		<xsd:annotation>
+			<xsd:documentation>Особые зоны</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="reg_numb_border" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Реестровый номер границы</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="view_borders_reg_obj" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/120/items">Вид объекта реестра границ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="content_restrict_encumbrances" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Содержание ограничения и обременения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="full_partly" type="xsd:boolean" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Полностью входит в зону</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="NaturalZones">
+		<xsd:annotation>
+			<xsd:documentation>Природные территории, лесничества, охотничьи угодья</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="reg_numb_border" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Реестровый номер границы</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="view_borders_reg_obj" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/120/items">Вид объекта реестра границ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="CadWorks">
+		<xsd:annotation>
+			<xsd:documentation>+Кадастровые работы</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="cad_work" type="CadWork" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Кадастровые работы</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="UnregisteredRightsExp">
+		<xsd:annotation>
+			<xsd:documentation>Незарегистрированные права</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="unregistered_right" type="UnregisteredRightExp" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Незарегистрированное право</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="RestrictionsEncumbrancesExp">
+		<xsd:annotation>
+			<xsd:documentation>Незарегистрированные ограничения и обременения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="restriction_encumbrance" type="EncumbranceExp" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Незарегистрированное ограничение или обременение</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="EncumbranceExp">
+		<xsd:annotation>
+			<xsd:documentation>Незарегистрированное ограничение или обременение</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="encumbrance_type" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/35/items">Вид обременения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="part_number" type="xsd:integer" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Учетный номер части</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="persons" type="RightHolderExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Лицо, в пользу которого ограничиваются права</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="person_restricted" type="RightHolderExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Лицо, права которого ограничиваются</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cad_link" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Связь с объектом</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:choice>
+						<xsd:element name="reg_number_border">
+							<xsd:annotation>
+								<xsd:documentation>Реестровый номер зоны</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="number" type="xsd:string">
+										<xsd:annotation>
+											<xsd:documentation>Номер зоны</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="easement_cad_numbers" type="CadNumber">
+							<xsd:annotation>
+								<xsd:documentation>Кадастровые номера ЗУ, для которых обеспечен проход</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:choice>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="content_restrict_encumbrances" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Содержание ограничения и обременения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="underlying_docs" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Документы - основания для внесения сведений</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="underlying_doc" type="DocumentRequisitesExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Документ - основания для внесения сведений</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="starting_date" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата начала действия</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cancel_date" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата прекращения действия</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="duration" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Продолжительность</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="validity" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Срок действия</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="UnregisteredRightExp">
+		<xsd:annotation>
+			<xsd:documentation>Незарегистрированное право</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="right_type" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/34/items">Вид права</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="name" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Наименование</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="right_holder" type="RightHolderExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Правообладатель
+</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="part_numerator" type="PositiveDecimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Доля.Числитель</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="part_denominator" type="PositiveDecimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Доля.Знаменатель</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="part_readable" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Значение Доли текстом</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="special_marks" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Особые отметки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="underlying_documents" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Документы - основания для внесения сведений</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="underlying_document" type="DocumentRequisitesExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Документ - основания для внесения сведений
+</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="right_number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Номер права</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="starting_date" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата начала права</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="tnscancel_date" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата прекращения права</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="Supervision_eventExp">
+		<xsd:annotation>
+			<xsd:documentation>Надзорные мероприятия</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="agency" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Наименование органа, проводившего мероприятие по государственному земельному надзору</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="event_name" type="Dict">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/150/items">Мероприятие государственного земельного надзора по соблюдению требований законодательства (плановая, внеплановая проверка, административное обследование)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="event_form" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/149/items">Форма проведения плановой или внеплановой проверки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="inspection_end" type="xsd:date">
+				<xsd:annotation>
+					<xsd:documentation>Дата окончания проверки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="results_event">
+				<xsd:annotation>
+					<xsd:documentation>Результаты проведенного мероприятия</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="availability_violations" type="xsd:boolean">
+							<xsd:annotation>
+								<xsd:documentation>Правонарушение выявлено</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="identified_violations" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Выявленное правонарушение</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="type_violations" type="xsd:string">
+										<xsd:annotation>
+											<xsd:documentation>Вид выявленного правонарушения</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="sign_violations" type="xsd:string" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Признаки выявленного правонарушения</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="area" type="xsd:decimal" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Площадь</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="doc_requisites">
+				<xsd:annotation>
+					<xsd:documentation>Реквизиты оформленных документов</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="doc_requisite" type="DocumentRequisitesExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Реквизиты оформленного документа
+</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="elimination" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения об устранении выявленного нарушения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="elimination_mark" type="xsd:boolean">
+							<xsd:annotation>
+								<xsd:documentation>Устранено</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="elimination_agency" type="xsd:string">
+							<xsd:annotation>
+								<xsd:documentation>Наименование органа, принявшего решение об устранении правонарушения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="elimination_doc_requisites" type="DocumentRequisitesExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Реквизиты документа, содержащего сведения об устранении правонарушения
+</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="CostsExp">
+		<xsd:annotation>
+			<xsd:documentation>Кадастровая стоимость</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="cost" type="CostExp" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Кадастровая стоимость</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="CostExp">
+		<xsd:annotation>
+			<xsd:documentation>Кадастровая стоимость</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="determination_couse" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/169/items">Причина внесения КС</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="value" type="xsd:decimal">
+				<xsd:annotation>
+					<xsd:documentation>Стоимость (руб.)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cost_index" type="xsd:decimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>УПКС (удельный показатель) (руб./м2)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="approvement_date" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата утверждения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="determination_date" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата определения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="registration_date" type="xsd:date">
+				<xsd:annotation>
+					<xsd:documentation>Дата внесения сведений</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="revisal_statement_date" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата подачи заявления о пересмотре КС</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="application_date" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата начала применения  КС</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="application_last_date" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>В соответствии с Федеральным законом от 3 июля 2016 г. N 360-ФЗ "О внесении изменений в отдельные законодательные акты Российской Федерации" применяется с</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="approvement_doc_requisites" type="DocumentRequisitesExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Реквизиты акта об утверждении</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="index_approvement_doc" type="DocumentRequisitesExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Документ об утверждении УПКС</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="archive_date" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Архивная дата</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="Water">
+		<xsd:annotation>
+			<xsd:documentation>Водный объект</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="water_object_type" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/122/items?hierarchy_view=true">Вид водного объекта</xsd:documentation>
+					<xsd:documentation source="http://nsi-bal-01.prod.egrn/catalogs/122/items?hierarchy_view=true">Вид водного объекта</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="water_object_name" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Наименование водного объекта</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="LandParts">
+		<xsd:annotation>
+			<xsd:documentation>Часть земельного участка</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="part_number" type="xsd:integer">
+				<xsd:annotation>
+					<xsd:documentation>Порядковый номер части объекта недвижимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="mnemonic" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Обозначение</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="mark_contains_property" type="xsd:boolean" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>ЧЗУ занята объектом недвижимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="entry_date" type="xsd:date">
+				<xsd:annotation>
+					<xsd:documentation>Дата внесения сведений о части</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="temporary_info" type="xsd:boolean" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения носят временный характер</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cancelled" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Погашенная</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="part_cancel_date" type="xsd:date">
+							<xsd:annotation>
+								<xsd:documentation>Дата снятия с учета</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="contours" type="Contours" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Описание местоположения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="area" type="LandArea" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Площадь</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="content_restrictions" type="ContentRestrictions" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Содержание ограничений</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="realty_info" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Описание объекта недвижимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="BuildParts">
+		<xsd:annotation>
+			<xsd:documentation>Часть здания</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="part_number" type="xsd:integer">
+				<xsd:annotation>
+					<xsd:documentation>Порядковый номер части объекта недвижимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="mnemonic" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Обозначение</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="area" type="PositiveDecimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Площадь в квадратных метрах с округлением
+до 0,1 квадратного метра</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="entry_date" type="xsd:date">
+				<xsd:annotation>
+					<xsd:documentation>Дата внесения сведений о части</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="temporary_info" type="xsd:boolean" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения носят временный характер</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cancelled" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Погашенная</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="part_cancel_date" type="xsd:date">
+							<xsd:annotation>
+								<xsd:documentation>Дата снятия с учета</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="location_building">
+				<xsd:annotation>
+					<xsd:documentation>Местоположение части здания</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="in_build" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание расположения в пределах здания (этажа)</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="level" type="Level" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Описание расположения в пределах здания (этажа)</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="contours" type="Contours" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание местоположения в виде контуров</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="content_restrictions" type="ContentRestrictions" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Содержание ограничений</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="ConstrParts">
+		<xsd:annotation>
+			<xsd:documentation>Часть сооружения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="part_number" type="xsd:integer">
+				<xsd:annotation>
+					<xsd:documentation>Порядковый номер части объекта недвижимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="mnemonic" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Обозначение</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="entry_date" type="xsd:date">
+				<xsd:annotation>
+					<xsd:documentation>Дата внесения сведений о части</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="location_building">
+				<xsd:annotation>
+					<xsd:documentation>Местоположение части</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="levels" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание расположения в пределах здания (этажа)</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="level" type="Level" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Описание расположения в пределах здания (этажа)</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="contours" type="Contours" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание местоположения в виде контуров</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="temporary_info" type="xsd:boolean" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения носят временный характер</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cancelled" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Погашенная</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="part_cancel_date" type="xsd:date">
+							<xsd:annotation>
+								<xsd:documentation>Дата снятия с учета</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="base_parameter" type="BaseParameter">
+				<xsd:annotation>
+					<xsd:documentation>Основная характеристика</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="content_restrictions" type="ContentRestrictions" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Содержание ограничений</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="RoomParts">
+		<xsd:annotation>
+			<xsd:documentation>Часть помещения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="part_number" type="xsd:integer">
+				<xsd:annotation>
+					<xsd:documentation>Порядковый номер части объекта недвижимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="mnemonic" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Обозначение</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="entry_date" type="xsd:date">
+				<xsd:annotation>
+					<xsd:documentation>Дата внесения сведений о части</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="temporary_info" type="xsd:boolean" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения носят временный характер</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cancelled" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Погашенная</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="part_cancel_date" type="xsd:date">
+							<xsd:annotation>
+								<xsd:documentation>Дата снятия с учета</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="in_build">
+				<xsd:annotation>
+					<xsd:documentation>Описание расположения в пределах здания (этажа)</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="level" type="Level" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Описание расположения в пределах здания (этажа)</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="area" type="PositiveDecimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>площадь в квадратных метрах с округлением до 0,1 квадратного метра</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="content_restrictions" type="ContentRestrictions" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Содержание ограничений</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="PartRecordInfo">
+		<xsd:annotation>
+			<xsd:documentation>Реестровый номер записи о части объекта</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="object_part_record" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Реестровый номер части объекта недвижимости</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="record_number" type="RecordNumber">
+							<xsd:annotation>
+								<xsd:documentation>Номер реестровой записи</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="ContentRestrictions">
+		<xsd:annotation>
+			<xsd:documentation>Содержание ограничений</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element name="data_registration">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о регистрации</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="restriction_encumbrance_number" type="RestrictRecordNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Номер регистрации</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="registration_date" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Дата регистрации</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="reg_numb_border">
+				<xsd:annotation>
+					<xsd:documentation>Реестровый номер границы</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="reg_number" type="xsd:string">
+							<xsd:annotation>
+								<xsd:documentation>Номер</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:choice>
+	</xsd:complexType>
+	<xsd:complexType name="Contractors">
+		<xsd:annotation>
+			<xsd:documentation>+Стороны договора</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="contractor" type="Contractor" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Сторона договора</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="Contractor">
+		<xsd:annotation>
+			<xsd:documentation>+Сторона договора</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="name" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Имя стороны договора</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="PermittedUse">
+		<xsd:annotation>
+			<xsd:documentation>Вид разрешенного использования</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="name" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Наименование вида использования</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="Material">
+		<xsd:annotation>
+			<xsd:documentation>Материал наружных стен</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="material" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/126/items">Материал стен</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="BaseParameter">
+		<xsd:annotation>
+			<xsd:documentation>Основная характеристика</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="area" type="xsd:decimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Площадь в кв. метрах</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="built_up_area" type="xsd:decimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Площадь застройки в квадратных метрах с округлением
+до 0,1 квадратного метра</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="extension" type="xsd:decimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Протяженность в метрах с округлением до 1 метра</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="depth" type="xsd:decimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Глубина в метрах с округлением до 0,1 метра</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="occurence_depth" type="xsd:decimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Глубина залегания в метрах с округлением до 0,1 метра</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="volume" type="xsd:decimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Объем в кубических метрах с округлением до 1 кубического метра</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="height" type="xsd:decimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Высота в метрах с округлением до 0,1 метра</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="Forest">
+		<xsd:annotation>
+			<xsd:documentation>Лесной объект</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="forestry" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Лесничество (лесопарк),участковое лесничество
+</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="forest_quarters" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Номера лесных кварталов
+</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="forest_quarter" type="ForestQuarter" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Номер лесного квартала</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="forest_purpose" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/60/items">Целевое назначение (категория) лесов</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="forest_category" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/171/items">Категория защитных лесов</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="ForestQuarter">
+		<xsd:annotation>
+			<xsd:documentation>Номер лесного квартала</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="number" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Номер квартала</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="ConstructionLocations">
+		<xsd:annotation>
+			<xsd:documentation>Местоположение линейного сооружения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="location" type="ConstructionLocation" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Субъект РФ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="ConstructionLocation">
+		<xsd:annotation>
+			<xsd:documentation>Субъект РФ</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="level_settlement" type="AddressCityExp">
+				<xsd:annotation>
+					<xsd:documentation>Уровень населенного пункта</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="position_description" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Описание местоположения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="Oks_dated_infoExp">
+		<xsd:annotation>
+			<xsd:documentation>Устаревшие сведения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="oti" type="Oti" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Орган технической инвентаризации</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="Oti">
+		<xsd:annotation>
+			<xsd:documentation>Орган технической инвентаризации</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="name_oti" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Наименование ОТИ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="invent_date" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата инвентаризации</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="invent_cost" type="xsd:decimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Инвентаризационная стоимость (руб.)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="plans" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Планы</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="plan" type="Plan" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>План</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="letter" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Литера</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="Survey_work">
+		<xsd:annotation>
+			<xsd:documentation>Землеустроительные работы</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="survey_org_name" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Наименование землеустроительной организации</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="survey_work_date" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата проведения землеустроительных работ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="CalculationResultsExp">
+		<xsd:annotation>
+			<xsd:documentation>Расчет кадастровой стоимости</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="selected_upks" type="xsd:decimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Выбранный УПКС</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="calculation_value" type="xsd:decimal">
+				<xsd:annotation>
+					<xsd:documentation>Значение кадастровой стоимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="document" type="DocumentRequisitesExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Акт об утверждении выбранного УПКС</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="calculation_date" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата расчета</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="SpecificMarkDistance">
+		<xsd:annotation>
+			<xsd:documentation>Расстояние от специальной метки до характерной точки</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="number_mark" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Номер специальной метки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="number_point" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Номер характерной точки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="distance" type="PositiveDecimal">
+				<xsd:annotation>
+					<xsd:documentation>Расстояние</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="SpecificMarks">
+		<xsd:annotation>
+			<xsd:documentation>Специальные метки</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="specific_mark" type="SpecificMark" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Специальная метка</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="SpecificMark">
+		<xsd:annotation>
+			<xsd:documentation>Специальная метка</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="number_mark" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Номер специальной метки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="mark_ordinate" type="MarkOrdinate">
+				<xsd:annotation>
+					<xsd:documentation>Координаты специальной метки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="CharacterPointDistance">
+		<xsd:annotation>
+			<xsd:documentation>Расстояние от точки до точки</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="number_point1" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Номер характерной точки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="number_point2" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Номер характерной точки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="distance" type="PositiveDecimal">
+				<xsd:annotation>
+					<xsd:documentation>Расстояние</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="MarkOrdinate">
+		<xsd:annotation>
+			<xsd:documentation> Координаты специальной метки</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="x" type="xsd:decimal">
+				<xsd:annotation>
+					<xsd:documentation>X</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="y" type="xsd:decimal">
+				<xsd:annotation>
+					<xsd:documentation>Y</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="delta_geopoint" type="xsd:decimal">
+				<xsd:annotation>
+					<xsd:documentation>Погрешность</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="RoomCharacterPoint">
+		<xsd:annotation>
+			<xsd:documentation>Характерная точка границ помещения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="number_point" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Номер характерной точки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="point_ordinate" type="MarkOrdinate">
+				<xsd:annotation>
+					<xsd:documentation>Координаты характерной точки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="RoomCharacterPoints">
+		<xsd:annotation>
+			<xsd:documentation>Характерные точки границ помещения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="room_character_point" type="RoomCharacterPoint" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Характерная точка</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="LimitDimensions">
+		<xsd:annotation>
+			<xsd:documentation>Предельные размеры</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="max_depth" type="PositiveDecimal">
+				<xsd:annotation>
+					<xsd:documentation>Максимальная глубина</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="max_height" type="PositiveDecimal">
+				<xsd:annotation>
+					<xsd:documentation>Максимальная высота</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="IntersectionPoints">
+		<xsd:annotation>
+			<xsd:documentation>Точки пересечения проекций</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="intersection_point" type="IntersectionPoint" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Точка пересечения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="IntersectionPoint">
+		<xsd:annotation>
+			<xsd:documentation>Точка пересечения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="intersection_ordinate" type="IntersectionOrdinate">
+				<xsd:annotation>
+					<xsd:documentation>Описание точки пересечения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="intersection_cad_numbers" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Кадастровые номера ОН с контуром котоых пересекается контур ОН</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="intersection_cad_number" type="CadNumber" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Кадастровый номер ОН с контуром котоого пересекается контур ОН</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="IntersectionOrdinate">
+		<xsd:annotation>
+			<xsd:documentation>Описание точки пересечения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="x" type="xsd:decimal">
+				<xsd:annotation>
+					<xsd:documentation>Х</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="y" type="xsd:decimal">
+				<xsd:annotation>
+					<xsd:documentation>Y</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="delta_geopoint" type="PositiveDecimal">
+				<xsd:annotation>
+					<xsd:documentation>Погрешность</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="depth" type="xsd:decimal">
+				<xsd:annotation>
+					<xsd:documentation>Глубина</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="height" type="PositiveDecimal">
+				<xsd:annotation>
+					<xsd:documentation>Высота</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="AdditionalContourLocation">
+		<xsd:annotation>
+			<xsd:documentation>Дополнительное описание местоположения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="limit_dimensions" type="LimitDimensions">
+				<xsd:annotation>
+					<xsd:documentation>Предельные размеры</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="sk_code" type="Dict">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/139/items">Система координат по справочнику</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="intersection_points" type="IntersectionPoints">
+				<xsd:annotation>
+					<xsd:documentation>Точки пересечения проекций конутров объекта</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<!--===Новые записи-->
+	<xsd:complexType name="LandPartRecord">
+		<xsd:annotation>
+			<xsd:documentation>Сведения о частях земельного участка</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="record_info" type="RecordInfo">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о записи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="land_part" type="LandParts">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о части земельного участка</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="BuildPartRecord">
+		<xsd:annotation>
+			<xsd:documentation>Сведения о частях здания</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="record_info" type="RecordInfo">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о записи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="build_part" type="BuildParts">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о части здания</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="ConstructionPartRecord">
+		<xsd:annotation>
+			<xsd:documentation>Сведения о частях сооружения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="record_info" type="RecordInfo">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о записи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="construction_part" type="ConstrParts">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о части сооружения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="RoomPartRecord">
+		<xsd:annotation>
+			<xsd:documentation>Сведения о частях помещения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="record_info" type="RecordInfo">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о записи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="room_part" type="RoomParts">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о части помещения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

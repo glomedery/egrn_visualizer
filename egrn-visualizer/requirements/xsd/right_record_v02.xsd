@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="tRecordInfo_v02.xsd"/>
+	<xsd:include schemaLocation="tExtinguishment_v01.xsd"/>
+	<xsd:include schemaLocation="tOther_data_v01.xsd"/>
+	<xsd:include schemaLocation="tRegistryInfo_v02.xsd"/>
+	<xsd:include schemaLocation="tThird_party_consent_v02.xsd"/>
+	<xsd:include schemaLocation="tLitigations_v02.xsd"/>
+	<xsd:include schemaLocation="tState_expropriation_v02.xsd"/>
+	<xsd:include schemaLocation="tObjections_v01.xsd"/>
+	<xsd:include schemaLocation="tPersonal_participations_v02.xsd"/>
+	<xsd:include schemaLocation="tCad_number_v01.xsd"/>
+	<xsd:include schemaLocation="tLimitedCirculations_v01.xsd"/>
+	<xsd:include schemaLocation="tNonRegistrability_v02.xsd"/>
+	<xsd:include schemaLocation="tPersonal_agreement_v01.xsd"/>
+	<xsd:complexType name="RightRecordExp">
+		<xsd:annotation>
+			<xsd:documentation>Запись о вещных правах</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="record_info" type="RecordInfo" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Системные данные записи о вещном праве</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="right_data" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Общие сведения о правах</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="cad_number" type="xsd:string" minOccurs="1">
+							<xsd:annotation>
+								<xsd:documentation>Кадастровый номер ОН </xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="right_number" type="RecordNumber" minOccurs="1">
+							<xsd:annotation>
+								<xsd:documentation>Номер регистрации вещного права</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="cancel_right_number" type="RecordNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Номер прекращения права</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="new_arose_right_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Номера регистрации вновь возникшего права</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="new_arose_right_number" type="RightRecordNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Номер регистрации вновь возникшего права</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="right_type" type="Dict" minOccurs="1">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/34/items">Вид зарегистрированного вещного права на ОН</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="shares" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Размер доли в праве</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:choice>
+									<xsd:element name="share">
+										<xsd:annotation>
+											<xsd:documentation>Размер доли в праве</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="numerator" type="xsd:integer">
+													<xsd:annotation>
+														<xsd:documentation>Числитель</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="denominator" type="xsd:integer">
+													<xsd:annotation>
+														<xsd:documentation>Знаменатель</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="share_bal_hectare">
+										<xsd:annotation>
+											<xsd:documentation>Размер доли в праве в балло-гектарах</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="bal_hectare" type="xsd:string">
+													<xsd:annotation>
+														<xsd:documentation>Балло-гектары</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="share_hectare">
+										<xsd:annotation>
+											<xsd:documentation>Размер доли в праве в гектарах</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="hectare" type="xsd:string">
+													<xsd:annotation>
+														<xsd:documentation>Гектары</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="share_unknown">
+										<xsd:annotation>
+											<xsd:documentation>Не указан размер доли в праве общей долевой собственности на общее имущество, в том числе на земельный участок, собственников помещений, машино-мест в здании, если объектом недвижимости является помещение, машино-место в здании</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="share_description" type="MultiLiner">
+													<xsd:annotation>
+														<xsd:documentation>Доля в праве общей долевой собственности пропорциональна размеру общей площади</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="proportion_cad_number" type="xsd:string" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Кадастровый номер для расчета пропорций</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="room_owners_share" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Размер доли в праве общей долевой собственности на общее имущество собственников комнат в жилом помещении</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="room_owners_share_info" type="MultiLiner">
+													<xsd:annotation>
+														<xsd:documentation>Размер доли в праве общей долевой собственности на общее имущество собственников комнат в жилом помещении</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="builder_share" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Доля в праве общей долевой собственности пропорциональна размеру общей площади помещений, машино-мест, не переданных участникам долевого строительства</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="builder_share_info" type="MultiLiner">
+													<xsd:annotation>
+														<xsd:documentation>Доля в праве общей долевой собственности пропорциональна размеру общей площади помещений, машино-мест, не переданных участникам долевого строительства</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="builder_share_with_object" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Доля в праве общей долевой собственности пропорциональна размеру общей площади помещений, машино-мест, не переданных участникам долевого строительства, а также помещений, машино-мест</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="builder_share_with_object_info" type="MultiLiner">
+													<xsd:annotation>
+														<xsd:documentation>Доля в праве общей долевой собственности пропорциональна размеру общей площади помещений, машино-мест, не переданных участникам долевого строительства, а также помещений, машино-мест</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="info_objects">
+													<xsd:annotation>
+														<xsd:documentation>Сведения о помещениях, машино-местах</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:sequence>
+															<xsd:element name="info_object" type="CadNumber" maxOccurs="unbounded">
+																<xsd:annotation>
+																	<xsd:documentation>Сведения о помещении, машино-месте</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:sequence>
+													</xsd:complexType>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:choice>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="share_description" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание доли текстом</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="ownership_type" type="Dict" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/115/items">Форма собственности</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="subject_of_rf" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Субъект Российской Федерации</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="name" type="Dict">
+										<xsd:annotation>
+											<xsd:documentation source="http://10.128.21.10/catalogs/4/items">Наименование субъекта Российской Федерации</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="municipality" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Муниципальное образование</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="name" type="MultiLiner">
+										<xsd:annotation>
+											<xsd:documentation>Наименование муниципального образования</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="ownership_subject" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Указать Союзное государство или Иностранное государство </xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:choice>
+									<xsd:element name="union_state">
+										<xsd:annotation>
+											<xsd:documentation>Союзное государство</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="name" type="xsd:string">
+													<xsd:annotation>
+														<xsd:documentation>Союзное государство</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="foreign_public">
+										<xsd:annotation>
+											<xsd:documentation>Иностранное государство</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="name" type="Dict">
+													<xsd:annotation>
+														<xsd:documentation source="http://10.128.21.10/catalogs/62/items">Полное наименование иностранного государства</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:choice>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="reinstatement" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Восстановление прав, прекращенных в связи с государственной регистрацией перехода права на основании ничтожной или признанной недействительной оспоримой сделки </xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="prev_right_number" type="RightRecordNumber" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Номер ранее зарегистрированного вещного права</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="prev_registration_date" type="dateTimeWithUserTZ" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Дата ранее произведенной государственной регистрации права</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="prev_right_info" type="xsd:string" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Текст особой отметки </xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="extinguishment" type="Extinguishment" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Погашение права в связи с образованием Единого недвижимого комплекса</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="renouncement_info" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Информация об отказе от права собственности на ЗУ</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="renouncement_words" type="xsd:string">
+										<xsd:annotation>
+											<xsd:documentation>Зарегистрировано прекращение права вследствие отказа от права собственности</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="renouncement_subjects">
+										<xsd:annotation>
+											<xsd:documentation>Сведения о собственниках ЗУ или участниках долевой собственности</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="renouncement_subject" type="RightHolderExp">
+													<xsd:annotation>
+														<xsd:documentation>Сведения о собственнике ЗУ или участнике долевой собственности</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="no_money_rights" type="MultiLiner" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Дополнительные сведения об отсутствии у застройщика права привлекать денежные средства граждан, являющихся участниками долевого строительства, на строительство (создание) многоквартирных домов</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="right_holders" minOccurs="1" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о правообладателях</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="right_holder" type="RightHolderExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о правообладателе</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="underlying_documents" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Документы-основания</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="underlying_document" type="DocumentRequisitesExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Документ-основание</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="alienation_conditions" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о существенных условиях сделки об отчуждении</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="agreement_conditions" type="MultiLiner" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Условия сделки</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="acquirers_number" type="xsd:integer" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Количество приобретателей</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="object_quantity" type="xsd:integer" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Количество объектов</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="cadastral_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Кадастровые номера</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="cad_number" type="CadNumber" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Кадастровый номер объекта недвижимого имущества</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="cadastral_numbers_text" type="MultiLiner" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание ОН текстом</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="price_conditions" type="MultiLiner" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Условия определения цены / Описание цены</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="cost_by_agreement" type="xsd:decimal" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Цена объектов по договору (цена сделки)   </xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="currency" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Валюта</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="data_right_record" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о цене сделки внесены в запись о праве</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="right_number" type="RightRecordNumber" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Номер регистрации вещного права</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="cad_number" type="xsd:string" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>На объект с кадастровым номером
+                </xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="objections" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Возражения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="objection" type="ObjectionExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Возражение</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="litigations" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Наличие судебного спора</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="litigation" type="LitigationExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Наличие судебного спора</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="personal_participations" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Личное участие правообладателя</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="personal_participation" type="PersonalParticipationExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Личное участие правообладателя</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="incapacities" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Недееспособность правообладателя</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="incapacity" type="IncapacitiyExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Недееспособность правообладателя</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="third_party_consents" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Согласие третьих лиц</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="third_party_consent" type="ThirdPartyConsentExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Согласие третьих лиц</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="state_expropriation" type="StateExpropriationExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Изъятие для государственных или муниципальных нужд</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="limited_circulations" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения об ограничении оборотоспособности</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="limited_circulation" type="LimitedCirculation" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Сведения об ограничении оборотоспособности земельного участка в соответствии со статьей 11 Федерального закона от 1 мая 2016 г. № 119-ФЗ</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="non_registrabilitys" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о невозможности государственной регистрации перехода, прекращения, ограничения права</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="non_registrability" type="NonRegistrabilityExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о невозможности государственной регистрации перехода, прекращения, ограничения права на земельный участок из земель сельскохозяйственного назначения или обременения такого земельного участка до завершения рассмотрения судом дела о его изъятии в связи с неиспользованием по целевому назначению или использованием с нарушением законодательства Российской Федерации </xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="transferring_impossibility" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о невозможности передачи жилого помещения (Закон РФ от 15 апреля 1993 г. N 4802-I)</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="impossibility_mark" type="xsd:boolean">
+							<xsd:annotation>
+								<xsd:documentation>Отметка о невозможности передачи жилого помещения в залог, аренду, обременения его иными правами, а также о невозможности его отчуждения в случаях, предусмотренных Законом Российской Федерации от 15 апреля 1993 г. N 4802-I "О статусе столицы Российской Федерации</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="pers_agreement" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Предоставление персональных данных третьим лицам</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="pers_agreement" type="PersonalAgreementExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о предоставлении</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="other_data" type="OtherData" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Иные сведения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="special_marks" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Особые отметки Регистратора</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="special_mark" type="RegistryInfoExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Особая отметка Регистратора</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+</xsd:schema>

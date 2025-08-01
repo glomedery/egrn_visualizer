@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="commonSimpleTypes.xsd"/>
+	<xsd:include schemaLocation="tEntity_Spatial_v01.xsd"/>
+	<xsd:include schemaLocation="tCad_number_v01.xsd"/>
+	<xsd:include schemaLocation="tRecordInfo_v02.xsd"/>
+	<xsd:include schemaLocation="tDict_v01.xsd"/>
+	<xsd:include schemaLocation="tInfo_v02.xsd"/>
+	<xsd:include schemaLocation="tOldNumbers_exp_v02.xsd"/>
+	<xsd:complexType name="ZonesAndTerritoriesRecordExp">
+		<xsd:annotation>
+			<xsd:documentation>Запись о зоне с особыми условиями использования территории, территориальной зоне, территории объекта культурного наследия, территории опережающего развития, зоне территориального развития в Российской Федерации, игорной зоне, о лесничестве, об особо охраняемой природной территории, об особой экономической зоне, охотничьих угодьях</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="record_info" type="RecordInfo">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о записи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="object" type="BobjectZonesAndTerritories">
+				<xsd:annotation>
+					<xsd:documentation>Общие сведения о зоне или территории</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="contours_location" type="BoundContoursLocation">
+				<xsd:annotation>
+					<xsd:documentation>Описание местоположения границ зоны или территории</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="zone_parameter" type="ZoneParameterExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Характеристики зоны</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="included_parcels" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Перечень земельных участков, входящих в зону или территорию</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="includ_parcel" type="CadNumber" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Земельный участок</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="map_plan_information" type="InformationFund" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Информация о передаче карты (плана) объекта землеустройства в государственный фонд данных, полученных в результате проведения землеустройства</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="legal_acts">
+				<xsd:annotation>
+					<xsd:documentation>Реквизиты решений (соглашений), иных актов органов государственной власти или местного самоуправления об установлении, изменении либо о прекращении существования зоны или территории</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="legal_act" type="ResolutionRequisites" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Реквизиты решения органов государственной власти или органов местного самоуправления об установлении или изменении зоны, о создании или об изменении территории;  соглашения, решения правительства РФ о создании, об увеличении площади или о досрочном прекращении существования особой экономической зоны, территории опережающего социально-экономического развития, зоны территориального развития в РФ, игорной зоны</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="additional_data" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дополнительные сведения</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:sequence>
+						<xsd:element name="additional_data" type="InfoExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Дополнительная информация</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="BobjectZonesAndTerritories">
+		<xsd:annotation>
+			<xsd:documentation>Общие сведения о зоне или территории</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="common_data" type="Bobject">
+				<xsd:annotation>
+					<xsd:documentation>Общие сведения об объекте реестра границ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="cadastral_district">
+				<xsd:annotation>
+					<xsd:documentation>Номер кадастрового района</xsd:documentation>
+				</xsd:annotation>
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:string">
+						<xsd:minLength value="1"/>
+						<xsd:maxLength value="20"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:element>
+			<xsd:element name="description" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Наименование объекта землеустройства</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="name_by_doc" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Вид или наименование зоны (территории) по документу</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="type_zone" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/61/items">Тип зоны (территории)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="number" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Номер</xsd:documentation>
+				</xsd:annotation>
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:string">
+						<xsd:minLength value="1"/>
+						<xsd:maxLength value="255"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:element>
+			<xsd:element name="index" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Индекс</xsd:documentation>
+				</xsd:annotation>
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:string">
+						<xsd:minLength value="1"/>
+						<xsd:maxLength value="255"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:element>
+			<xsd:element name="authority_decision" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Наименование органа государственной власти или органа местного самоуправления, принявшего решение об установлении зоны, о создании территории</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="other" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Иные идентифицирующие сведения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="part_border" type="xsd:boolean" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Часть границы</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="Bobject">
+		<xsd:annotation>
+			<xsd:documentation>Общие сведения об объекте реестра границ</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="reg_numb_border">
+				<xsd:annotation>
+					<xsd:documentation>Реестровый номер границы</xsd:documentation>
+				</xsd:annotation>
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:string">
+						<xsd:maxLength value="50"/>
+						<xsd:minLength value="1"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:element>
+			<xsd:element name="type_boundary" type="Dict">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/120/items">Вид объекта реестра границ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="old_account_number" type="OldNumbers" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Ранее присвоенный учетный номер</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="old_numbers" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Ранее присвоенные номера</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="old_number" type="OldNumbers" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Ранее присвоенный номер</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="ZoneParameterExp">
+		<xsd:annotation>
+			<xsd:documentation>Характеристики зоны</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="content_restrict_encumbrances" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Содержание ограничений использования ОН в пределах зон с особыми условиями использования территорий, особо охраняемых природных территорий, территорий объектов культурного наследия и территориальных зон</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="protected_object" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Наименование охраняемого  объекта</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="culture_objects" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Кадастровые номера объектов недвижимости, являющихся объектами культурного наследия</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="culture_object" type="CadNumber" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Объект культурного наследия</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="InformationFund">
+		<xsd:annotation>
+			<xsd:documentation>Информация о передаче карты (плана) объекта землеустройства в государственный фонд данных, полученных в результате проведения землеустройства</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="number_reg" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Регистрационный номер</xsd:documentation>
+				</xsd:annotation>
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:string">
+						<xsd:minLength value="1"/>
+						<xsd:maxLength value="50"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:element>
+			<xsd:element name="date_reg" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата передачи</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="name_archive" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Наименование органа (организации), осуществляющего хранение землеустроительной документации</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="BoundContoursLocation">
+		<xsd:annotation>
+			<xsd:documentation>Описание местоположения</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="contours" type="Contours">
+				<xsd:annotation>
+					<xsd:documentation>Участки границы (контуры)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="borders" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Граница по описанию</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="border" type="Border" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Граница</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="location_text" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Текстовое описание местоположения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="special_marks" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Особые отметки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="ResolutionRequisites">
+		<xsd:annotation>
+			<xsd:documentation>Реквизиты решений органов государственной власти или органов местного самоуправления</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="document_code" type="Dict">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/98/items">Вид документа</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="document_name" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Наименование документа</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="document_series" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Серия</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="document_number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation> Номер</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="document_date" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Дата документа</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="document_issuer" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Орган власти, организация, выдавшие документ</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="special_marks" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Особые отметки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="source_official_publication" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Источник официального опубликования</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<!--================-->
+</xsd:schema>

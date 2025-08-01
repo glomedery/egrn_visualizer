@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="commonSimpleTypes.xsd"/>
+	<xsd:include schemaLocation="tDocument_requisites_v02.xsd"/>
+	<xsd:complexType name="RegistryInfoExp">
+		<xsd:annotation>
+			<xsd:documentation>Особая отметка Регистратора</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="name" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Наименование</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="mark_content" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Содержание отметки при возникновении / погашении</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="origin_mark" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>При возникновении</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="origin_content" type="MultiLiner">
+										<xsd:annotation>
+											<xsd:documentation>Содержание отметки при возникновении </xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="extinguishment_mark" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>При погашении</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="extinguishment_content" type="MultiLiner">
+										<xsd:annotation>
+											<xsd:documentation>Содержание отметки при погашении </xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="underlying_docs" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Документы основания</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="underlying_doc" type="DocumentRequisitesExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Документ основания
+                    </xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+</xsd:schema>

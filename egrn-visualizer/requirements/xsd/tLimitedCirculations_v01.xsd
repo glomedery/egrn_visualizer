@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="commonSimpleTypes.xsd"/>
+	<xsd:complexType name="LimitedCirculation">
+		<xsd:annotation>
+			<xsd:documentation>Сведения об ограничении оборотоспособности земельного участка в соответствии со статьей 11 Федерального закона от 1 мая 2016 г. № 119-ФЗ</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="limited_circulation_info">
+				<xsd:annotation>
+					<xsd:documentation>Сведения об ограничении оборотоспособности</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="limited_circulation_mark" type="xsd:boolean">
+							<xsd:annotation>
+								<xsd:documentation>Земельный участок ограничен в обороте в соответствии со статьей 11 Федерального закона от 1 мая 2016 г. № 119-ФЗ «Об особенностях предоставления гражданам земельных участков, находящихся в государственной или муниципальной собственности и расположенных на территориях субъектов Российской Федерации, входящих в состав Дальневосточного федерального округа, и о внесении изменений в отдельные законодательные акты Российской Федерации»</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="limited_circulation_date" type="dateTimeWithUserTZ">
+							<xsd:annotation>
+								<xsd:documentation>Дата и время внесения отметки</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="extinguishment_info" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о погашении ограничения оборотоспособности</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="extinguishment_mark" type="xsd:boolean">
+										<xsd:annotation>
+											<xsd:documentation>Погашены в связи с прекращением права безвозмездного пользования земельным участком</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

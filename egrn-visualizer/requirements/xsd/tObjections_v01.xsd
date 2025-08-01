@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="tRight_holders_v02.xsd"/>
+	<xsd:complexType name="ObjectionExp">
+		<xsd:annotation>
+			<xsd:documentation>Возражение</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="objections_info">
+				<xsd:annotation>
+					<xsd:documentation>Принято заявление о наличии возражения в отношении зарегистрированного права</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="declarant" type="RightHolderExp" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о заявителе предшествующем правообладателе
+                    </xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="origin_content" type="MultiLiner" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Содержание отметки при возникновении </xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="extinguishment_info" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Погашение сведений о наличии возражения</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="extinguishment_base" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Основания для погашения</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:choice>
+												<xsd:element name="previous_owner_request">
+													<xsd:annotation>
+														<xsd:documentation>Заявление предшествующего правообладателя</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:sequence>
+															<xsd:element name="declarant" type="RightHolderExp">
+																<xsd:annotation>
+																	<xsd:documentation>Сведения о заявителе предшествующем правообладателе</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:sequence>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="registrator_decision">
+													<xsd:annotation>
+														<xsd:documentation>Решение государственного регистратора прав</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:sequence>
+															<xsd:element name="decision_date" type="xsd:date">
+																<xsd:annotation>
+																	<xsd:documentation>Дата принятия решения</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:sequence>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="judicial_act">
+													<xsd:annotation>
+														<xsd:documentation>Вступивший в законную силу судебный акт</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:sequence>
+															<xsd:element name="decision_requisites" type="DocumentRequisitesExp">
+																<xsd:annotation>
+																	<xsd:documentation>Реквизиты вступившего в законную силу решения суда</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:sequence>
+													</xsd:complexType>
+												</xsd:element>
+											</xsd:choice>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="extinguishment_content" type="MultiLiner" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Содержание отметки при погашении </xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

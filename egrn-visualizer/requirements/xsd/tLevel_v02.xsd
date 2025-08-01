@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2019 sp2 (x64) (http://www.altova.com) by  (FGBU "FKP Rosreestra") -->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="commonSimpleTypes.xsd"/>
+	<xsd:include schemaLocation="tDict_v01.xsd"/>
+	<xsd:complexType name="Level">
+		<xsd:annotation>
+			<xsd:documentation>Уровень</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="floor" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Номер этажа</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="floor_type" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/128/items">Тип этажа</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="plan_number" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Номер на поэтажном плане</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="description" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Описание расположения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="plans" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Планы</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="plan" type="Plan" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>План</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="FileRef">
+		<xsd:annotation>
+			<xsd:documentation>Ссылка на файл в файловом хранилище по GUID</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="file_storage_guid" type="FileStorageGuid">
+				<xsd:annotation>
+					<xsd:documentation>Ссылка на файл в файловом хранилище по GUID</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="FileStorageGuid">
+		<xsd:annotation>
+			<xsd:documentation>GUID в файловом хранилище</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="guid" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>GUID в файловом хранилище</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="Plan">
+		<xsd:annotation>
+			<xsd:documentation>План</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="file_link" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Ссылка на файл</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="file_ref">
+				<xsd:annotation>
+					<xsd:documentation>Ссылка на файл</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:choice>
+						<xsd:element name="file_storage_guid" type="FileStorageGuid">
+							<xsd:annotation>
+								<xsd:documentation>Ссылка на файл в файловом хранилище по GUID</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="file_storage_path" type="FileStoragePath">
+							<xsd:annotation>
+								<xsd:documentation>Путь к файлу в файловом хранилище</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:choice>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="scale" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Масштаб</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="FileStoragePath">
+		<xsd:annotation>
+			<xsd:documentation>Путь к файлу в файловом хранилище</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="path" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Путь к файлу в файловом хранилище</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

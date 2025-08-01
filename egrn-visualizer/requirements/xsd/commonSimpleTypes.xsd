@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xs:simpleType name="MultiLiner">
+		<xs:annotation>
+			<xs:documentation>Многострочная строка</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="PositiveDecimal">
+		<xs:annotation>
+			<xs:documentation>Положительное число</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:decimal">
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RecordNumber">
+		<xs:annotation>
+			<xs:documentation>Номер реестровой записи</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="dateTimeWithUserTZ">
+		<xs:annotation>
+			<xs:documentation>Дата и время с таймзоной</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="dateTimeWithTZ">
+		<xs:annotation>
+			<xs:documentation>Дата и время с локальной таймзоной</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="dateTimeWithoutTZ">
+		<xs:annotation>
+			<xs:documentation>Дата и время без таймзоны</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+</xs:schema>

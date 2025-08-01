@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="commonSimpleTypes.xsd"/>
+	<xsd:include schemaLocation="tArea_v01.xsd"/>
+	<xsd:complexType name="Border">
+		<xsd:annotation>
+			<xsd:documentation>Описание границы</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="nmb_contour" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Номер контура</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="spatial_element" type="xsd:integer">
+				<xsd:annotation>
+					<xsd:documentation>Порядковый номер элемента контура</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="point1" type="xsd:integer">
+				<xsd:annotation>
+					<xsd:documentation>Порядковый номер точки1 в элементе</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="point2" type="xsd:integer">
+				<xsd:annotation>
+					<xsd:documentation>Порядковый номер точки2 в элементе</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="definition" type="MultiLiner" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Описание границы</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="Contours">
+		<xsd:annotation>
+			<xsd:documentation>Описание контуров</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="contour" type="Contour" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Контур</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="Contour">
+		<xsd:annotation>
+			<xsd:documentation>Описание контура участка</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="number_pp" type="xsd:integer" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Порядковый номер</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="area" type="LandArea" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Площадь контура</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="entity_spatial" type="EntitySpatial">
+				<xsd:annotation>
+					<xsd:documentation>Пространственные данные</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="definition" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Обозначение</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="EntitySpatial">
+		<xsd:annotation>
+			<xsd:documentation>Пространственные данные</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="sk_id" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Система координат</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="sk_code" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/139/items">Система координат по справочнику</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="spatials_elements">
+				<xsd:annotation>
+					<xsd:documentation>Элементы контура</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="spatial_element" type="Spelement_unit" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Элемент контура</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="Spatial_element">
+		<xsd:annotation>
+			<xsd:documentation>Элемент контура</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence maxOccurs="unbounded">
+			<xsd:element name="spelement_unit" type="Spelement_unit" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Часть элемента</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="Spelement_unit">
+		<xsd:annotation>
+			<xsd:documentation>Часть элемента</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="type_unit" type="Dict">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/129/items">Вид топологии элемента</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="level_contour" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/193/items">Уровень расположения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ordinates">
+				<xsd:annotation>
+					<xsd:documentation>Список координат</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="ordinate" type="OrdinateExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Координата</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="OrdinateExp">
+		<xsd:annotation>
+			<xsd:documentation>Координата</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="x" type="xsd:decimal">
+				<xsd:annotation>
+					<xsd:documentation>Координата X</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="y" type="xsd:decimal">
+				<xsd:annotation>
+					<xsd:documentation>Координата Y</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="z" type="xsd:decimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Координата Z</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ord_nmb" type="xsd:integer" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Номер точки (порядок обхода)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="num_geopoint" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Номер межевой точки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="geopoint_zacrep" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Способ закрепления точки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="geopoint_opred" type="Dict" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/63/items">Метод определения точки</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="delta_geopoint" type="xsd:decimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Погрешность</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="r" type="xsd:decimal" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Радиус (только для ОКС)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="spatials_element_id" type="xsd:string" minOccurs="0"/>
+		</xsd:all>
+	</xsd:complexType>
+</xsd:schema>

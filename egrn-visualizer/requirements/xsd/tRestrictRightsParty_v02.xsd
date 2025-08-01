@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="tRight_holders_v02.xsd"/>
+	<xsd:complexType name="RestrictingRightsPartyExp">
+		<xsd:annotation>
+			<xsd:documentation>Лицо, права которого ограничиваются и обременяются объекты недвижимости</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="type" type="Dict">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/116/items">Тип лица, права которого ограничиваются и обременяются объекты недвижимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="subject">
+				<xsd:annotation>
+					<xsd:documentation>Лицо, права которого ограничиваются и обременяются объекты недвижимости</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:choice>
+						<xsd:element name="public_formation">
+							<xsd:annotation>
+								<xsd:documentation>Публично-правовое образование</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="public_formation_type" type="PublicFormations">
+										<xsd:annotation>
+											<xsd:documentation>Тип публично-правового образования</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="individual" type="IndividualExp">
+							<xsd:annotation>
+								<xsd:documentation>Физическое лицо</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="legal_entity" type="LegalEntityExp">
+							<xsd:annotation>
+								<xsd:documentation>Юридическое лицо</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="another">
+							<xsd:annotation>
+								<xsd:documentation>Иной субъект права</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="another_type">
+										<xsd:annotation>
+											<xsd:documentation>Тип иного субъекта права</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:choice>
+												<xsd:element name="investment_unit_owner" type="InvestmentUnitOwner">
+													<xsd:annotation>
+														<xsd:documentation>Владельцы инвестиционных паев</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="certificates_holders" type="CertificatesHolders">
+													<xsd:annotation>
+														<xsd:documentation>Владельцы ипотечных сертификатов участия</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="bonds_holders" type="BondsHolders">
+													<xsd:annotation>
+														<xsd:documentation>Владельцы облигаций</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="partnership" type="PartnershipExp">
+													<xsd:annotation>
+														<xsd:documentation>Инвестиционное товарищество</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="aparthouse_owners">
+													<xsd:annotation>
+														<xsd:documentation>Собственники помещений в многоквартирном доме</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:all>
+															<xsd:element name="aparthouse_owners_name" type="xsd:string">
+																<xsd:annotation>
+																	<xsd:documentation>Собственники помещений в многоквартирном доме</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+															<xsd:element name="migration_id" type="SubjectUisId" minOccurs="0">
+																<xsd:annotation>
+																	<xsd:documentation>Уникальный идентификатор субъекта из УИС ЕГРП</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:all>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="equity_participants_info">
+													<xsd:annotation>
+														<xsd:documentation>Участники долевого строительства по договорам участия в долевом строительстве</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:all>
+															<xsd:element name="equity_participants" type="xsd:string">
+																<xsd:annotation>
+																	<xsd:documentation>Участники долевого строительства по договорам участия в долевом строительстве</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+															<xsd:element name="migration_id" type="SubjectUisId" minOccurs="0">
+																<xsd:annotation>
+																	<xsd:documentation>Уникальный идентификатор субъекта из УИС ЕГРП</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:all>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="other" type="OtherSubjectExp">
+													<xsd:annotation>
+														<xsd:documentation>Иной субъект</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:choice>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:choice>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+	<xsd:complexType name="RestrictedRightsPartyExp">
+		<xsd:annotation>
+			<xsd:documentation>Лицо, в пользу которого установлены ограничения права и обременения объекта недвижимости</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="type" type="Dict">
+				<xsd:annotation>
+					<xsd:documentation source="http://10.128.21.10/catalogs/116/items">Тип лица, в пользу которых установлены ограничения права и обременения объекта недвижимости</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="subject">
+				<xsd:annotation>
+					<xsd:documentation>Лицо, в пользу которого установлены ограничения права и обременения объекта недвижимости</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:choice>
+						<xsd:element name="public_formation">
+							<xsd:annotation>
+								<xsd:documentation>Публично-правовое образование</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="public_formation_type" type="PublicFormations">
+										<xsd:annotation>
+											<xsd:documentation>Тип публично-правового образования</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="individual" type="IndividualExp">
+							<xsd:annotation>
+								<xsd:documentation>Физическое лицо</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="legal_entity" type="LegalEntityExp">
+							<xsd:annotation>
+								<xsd:documentation>Юридическое лицо</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="another">
+							<xsd:annotation>
+								<xsd:documentation>Иной субъект права</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="another_type">
+										<xsd:annotation>
+											<xsd:documentation>Тип иного субъекта права</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:choice>
+												<xsd:element name="investment_unit_owner" type="InvestmentUnitOwner">
+													<xsd:annotation>
+														<xsd:documentation>Владельцы инвестиционных паев</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="certificates_holders" type="CertificatesHolders">
+													<xsd:annotation>
+														<xsd:documentation>Владельцы ипотечных сертификатов участия</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="bonds_holders" type="BondsHolders">
+													<xsd:annotation>
+														<xsd:documentation>Владельцы облигаций</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="partnership" type="PartnershipExp">
+													<xsd:annotation>
+														<xsd:documentation>Инвестиционное товарищество</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="aparthouse_owners">
+													<xsd:annotation>
+														<xsd:documentation>Собственники помещений в многоквартирном доме</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:all>
+															<xsd:element name="aparthouse_owners_name" type="xsd:string">
+																<xsd:annotation>
+																	<xsd:documentation>Собственники помещений в многоквартирном доме</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+															<xsd:element name="migration_id" type="SubjectUisId" minOccurs="0">
+																<xsd:annotation>
+																	<xsd:documentation>Уникальный идентификатор субъекта из УИС ЕГРП</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:all>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="equity_participants_info">
+													<xsd:annotation>
+														<xsd:documentation>Участники долевого строительства по договорам участия в долевом строительстве</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:all>
+															<xsd:element name="equity_participants" type="xsd:string">
+																<xsd:annotation>
+																	<xsd:documentation>Участники долевого строительства по договорам участия в долевом строительстве</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+															<xsd:element name="migration_id" type="SubjectUisId" minOccurs="0">
+																<xsd:annotation>
+																	<xsd:documentation>Уникальный идентификатор субъекта из УИС ЕГРП</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:all>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="not_equity_participants_info">
+													<xsd:annotation>
+														<xsd:documentation>Участники долевого строительства по договорам участия в долевом строительстве, которым не переданы объекты долевого строительства</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:all>
+															<xsd:element name="_not_equity_participants" type="xsd:string">
+																<xsd:annotation>
+																	<xsd:documentation>Участники долевого строительства по договорам участия в долевом строительстве, которым не переданы объекты долевого строительства</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+															<xsd:element name="migration_id" type="SubjectUisId" minOccurs="0">
+																<xsd:annotation>
+																	<xsd:documentation>Уникальный идентификатор субъекта из УИС ЕГРП</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:all>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="other" type="OtherSubjectExp">
+													<xsd:annotation>
+														<xsd:documentation>Иной субъект</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:choice>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="public_servitude">
+							<xsd:annotation>
+								<xsd:documentation>Публичный</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="public" type="xsd:string">
+										<xsd:annotation>
+											<xsd:documentation>Публичный</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="migration_id" type="SubjectUisId" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Уникальный идентификатор субъекта из УИС ЕГРП</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="undefined">
+							<xsd:annotation>
+								<xsd:documentation>Не определено</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="undefined" type="xsd:string">
+										<xsd:annotation>
+											<xsd:documentation>Не определено</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="migration_id" type="SubjectUisId" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Уникальный идентификатор субъекта из УИС ЕГРП</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:choice>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+</xsd:schema>

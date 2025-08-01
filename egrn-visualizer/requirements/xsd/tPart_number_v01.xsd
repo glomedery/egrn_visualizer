@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:complexType name="PartNumber">
+		<xsd:annotation>
+			<xsd:documentation>Порядковый номер части</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="part_number" type="xsd:integer">
+				<xsd:annotation>
+					<xsd:documentation>Порядковый номер части</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

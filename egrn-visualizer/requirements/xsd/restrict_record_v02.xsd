@@ -1,0 +1,712 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="tRecordInfo_v02.xsd"/>
+	<xsd:include schemaLocation="tExtinguishment_v01.xsd"/>
+	<xsd:include schemaLocation="tOther_data_v01.xsd"/>
+	<xsd:include schemaLocation="tRegistryInfo_v02.xsd"/>
+	<xsd:include schemaLocation="tThird_party_consent_v02.xsd"/>
+	<xsd:include schemaLocation="tDduDealSubject_v02.xsd"/>
+	<xsd:include schemaLocation="tPart_number_v01.xsd"/>
+	<xsd:include schemaLocation="tLitigations_v02.xsd"/>
+	<xsd:include schemaLocation="tRestrictRightsParty_v02.xsd"/>
+	<xsd:include schemaLocation="tState_expropriation_v02.xsd"/>
+	<xsd:include schemaLocation="tPersonal_agreement_v01.xsd"/>
+	<xsd:complexType name="RestrictRecordExp">
+		<xsd:annotation>
+			<xsd:documentation>Запись об ограничении прав и обременениях</xsd:documentation>
+		</xsd:annotation>
+		<xsd:all>
+			<xsd:element name="record_info" type="RecordInfo" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Системные сведения  записи об ограничениях и обременениях</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="restrictions_encumbrances_data" minOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Общие сведения об ограничениях и обременениях</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="cad_number" type="xsd:string" minOccurs="1">
+							<xsd:annotation>
+								<xsd:documentation>Кадастровый номер ОН</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="part_numbers" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Порядковые номера частей ОН </xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:annotation>
+									<xsd:documentation/>
+								</xsd:annotation>
+								<xsd:sequence>
+									<xsd:element name="part_number" type="PartNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Порядковый номер части ОН</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="restriction_encumbrance_number" type="RecordNumber" minOccurs="1">
+							<xsd:annotation>
+								<xsd:documentation>Номер регистрации ограничения права или обременения ОН</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="cancel_restriction_number" type="RecordNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Номер прекращения ограничения права, обременения ОН</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="new_restriction_encumbrance_number" type="RestrictRecordNumber" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Номер регистрации вновь возникшего ограничения права, обременения ОН</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="restriction_encumbrance_type" type="Dict" minOccurs="1">
+							<xsd:annotation>
+								<xsd:documentation source="http://10.128.21.10/catalogs/35/items">Вид зарегистрированного ограничения права или обременения ОН</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="restricting_rights" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ограничиваемые права</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="restricting_right" type="RightRecordNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ограничиваемое право</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="restricting_deals" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Ограничиваемые сделки</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="restricting_deal" type="DealRecordNumber" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Ограничиваемая сделка</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="restriction_subject" type="MultiLiner" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Предмет ограничения/обременения</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="share_subject_description" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Описание предмета долевого участия</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:all>
+									<xsd:element name="house_descriptions">
+										<xsd:annotation>
+											<xsd:documentation>Описание домов</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:sequence>
+												<xsd:element name="house_description" type="HouseDescription" maxOccurs="unbounded">
+													<xsd:annotation>
+														<xsd:documentation>Описание дома</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:sequence>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="ods_description" type="MultiLiner" minOccurs="0">
+										<xsd:annotation>
+											<xsd:documentation>Текстовое описание объекта долевого строительства </xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="additional_encumbrance_info" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Информация в зависимости от вида зарегистрированного ограничения права или обременения ОН</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:choice>
+									<xsd:element name="servitude" minOccurs="1">
+										<xsd:annotation>
+											<xsd:documentation>Сервитут</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="servitude_kind" type="Dict" minOccurs="1">
+													<xsd:annotation>
+														<xsd:documentation source="http://10.128.21.10/catalogs/35/items">Вид сервитута</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="servitude_condition" type="MultiLiner" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Условия сервитута</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="tenancy_cost" minOccurs="1">
+										<xsd:annotation>
+											<xsd:documentation>Найм жилого помещения</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="tenancy_cost" type="xsd:string" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Размер платы за наем жилого помещения, порядок его изменения</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="currency" type="xsd:string" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Валюта</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="tenancy_conditions" type="MultiLiner" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Условия заключения договора найма</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="mortgage" minOccurs="1">
+										<xsd:annotation>
+											<xsd:documentation>Ипотека</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="mortgage_cost" type="xsd:decimal" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Сумма обеспеченного ипотекой обязательства</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="currency" type="xsd:string" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Валюта</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="mortgage_cost_description" type="MultiLiner" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Данные о порядке и условиях определения этой суммы</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="mortgage_given" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Выдана закладная</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:all>
+															<xsd:element name="mortgage_date" type="xsd:date" minOccurs="1">
+																<xsd:annotation>
+																	<xsd:documentation>Дата выдачи закладной первоначальному залогодержателю</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:all>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="deposit_info" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Депозитарный учет закладной</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:all>
+															<xsd:element name="deposit_name" type="xsd:string">
+																<xsd:annotation>
+																	<xsd:documentation>Наименование депозитария</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+															<xsd:element name="deposit_place" type="MultiLiner">
+																<xsd:annotation>
+																	<xsd:documentation>Место нахождения депозитария</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:all>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="mortgaged_property_value" type="MultiLiner" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Оценка предмета ипотеки</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="special_exercise_of_sale" type="MultiLiner" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Особый порядок реализации предмета ипотеки</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="mortage_agreement_mark" type="xsd:boolean" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Заключен договор об ипотеке</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="right_transition_mark" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Осуществлен переход права на ОН, заложенный по договору об ипотеке</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:all>
+															<xsd:element name="right_number" type="RightRecordNumber" minOccurs="1">
+																<xsd:annotation>
+																	<xsd:documentation>Номер зарегистрированного вещного права</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+															<xsd:element name="right_registration_date" type="dateTimeWithUserTZ">
+																<xsd:annotation>
+																	<xsd:documentation>Дата произведенной государственной регистрации права</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:all>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="next_mortgage_registered_mark" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Проведены регистрации последующих ипотек</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:all>
+															<xsd:element name="next_mortgage_number" type="RestrictRecordNumber" minOccurs="1">
+																<xsd:annotation>
+																	<xsd:documentation>Номер первой последующей регистрации ипотеки</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+															<xsd:element name="other_next_mortgage_numbers" minOccurs="0">
+																<xsd:annotation>
+																	<xsd:documentation>Другие номера последующих регистраций ипотек</xsd:documentation>
+																</xsd:annotation>
+																<xsd:complexType>
+																	<xsd:sequence>
+																		<xsd:element name="other_next_mortgage_number" type="RestrictRecordNumber" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Номер последующей регистрации ипотеки</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:complexType>
+															</xsd:element>
+														</xsd:all>
+													</xsd:complexType>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="law_mortgage" minOccurs="1">
+										<xsd:annotation>
+											<xsd:documentation>Ипотека в силу закона</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="mortgage_cost" type="xsd:decimal" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Сумма обеспеченного ипотекой обязательства или данные о порядке и условиях определения этой суммы</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="currency" type="xsd:string" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Валюта</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="mortgage_cost_description" type="MultiLiner" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Данные о порядке и условиях определения этой суммы</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="mortgage_given" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Выдана закладная</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:all>
+															<xsd:element name="mortgage_date" type="xsd:date" minOccurs="1">
+																<xsd:annotation>
+																	<xsd:documentation>Дата выдачи закладной первоначальному залогодержателю</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:all>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="mortgaged_property_value" type="MultiLiner" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Оценка предмета ипотеки</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="special_exercise_of_sale" type="MultiLiner" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Особый порядок реализации предмета ипотеки</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="mortage_agreement_mark" type="xsd:boolean" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Заключен договор об ипотеке</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="right_transition_mark" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Осуществлен переход права на ОН, заложенный по договору об ипотеке</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:all>
+															<xsd:element name="right_number" type="RightRecordNumber" minOccurs="1">
+																<xsd:annotation>
+																	<xsd:documentation>Номер зарегистрированного вещного права</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+															<xsd:element name="right_registration_date" type="dateTimeWithUserTZ">
+																<xsd:annotation>
+																	<xsd:documentation>Дата произведенной государственной регистрации права</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+														</xsd:all>
+													</xsd:complexType>
+												</xsd:element>
+												<xsd:element name="next_mortgage_registered_mark" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Проведены регистрации последующих ипотек</xsd:documentation>
+													</xsd:annotation>
+													<xsd:complexType>
+														<xsd:all>
+															<xsd:element name="next_mortgage_number" type="RestrictRecordNumber" minOccurs="1">
+																<xsd:annotation>
+																	<xsd:documentation>Номер первой последующей регистрации ипотеки</xsd:documentation>
+																</xsd:annotation>
+															</xsd:element>
+															<xsd:element name="other_next_mortgage_numbers" minOccurs="0">
+																<xsd:annotation>
+																	<xsd:documentation>Другие номера последующих регистраций ипотек</xsd:documentation>
+																</xsd:annotation>
+																<xsd:complexType>
+																	<xsd:sequence>
+																		<xsd:element name="other_next_mortgage_number" type="RestrictRecordNumber" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Номер последующей регистрации ипотеки</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:complexType>
+															</xsd:element>
+														</xsd:all>
+													</xsd:complexType>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="arrest">
+										<xsd:annotation>
+											<xsd:documentation>Арест</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="restrict_info" type="MultiLiner">
+													<xsd:annotation>
+														<xsd:documentation>Содержание</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="gku_prohibition">
+										<xsd:annotation>
+											<xsd:documentation>Запрет на совершение действий в сфере ГКУ в отношении ОН</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="restrict_info" type="MultiLiner">
+													<xsd:annotation>
+														<xsd:documentation>Содержание</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="right_prohibition">
+										<xsd:annotation>
+											<xsd:documentation>Запрещение регистрации</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="restrict_info" type="MultiLiner">
+													<xsd:annotation>
+														<xsd:documentation>Содержание</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="other">
+										<xsd:annotation>
+											<xsd:documentation>Прочие ограничения прав и обременения объекта недвижимости</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="restrict_info" type="MultiLiner">
+													<xsd:annotation>
+														<xsd:documentation>Содержание</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:choice>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="period" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Срок действия</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:choice>
+									<xsd:element name="no_period_info">
+										<xsd:annotation>
+											<xsd:documentation>Срок действия не установлен</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="no_period" type="xsd:string">
+													<xsd:annotation>
+														<xsd:documentation>Срок действия не установлен</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="period_info">
+										<xsd:annotation>
+											<xsd:documentation>Указать срок действия</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="start_date" type="xsd:date" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Срок действия с</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="end_date" type="xsd:date" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Срок действия по</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="deal_validity_time" type="xsd:string" minOccurs="0">
+													<xsd:annotation>
+														<xsd:documentation>Срок действия ограничения/обременения</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+									<xsd:element name="period_ddu">
+										<xsd:annotation>
+											<xsd:documentation>Срок для ипотеки земельного участка, на котором осуществляется строительство многоквартирного дома и (или) иного объекта недвижимого имущества, возникшей на основании закона </xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:all>
+												<xsd:element name="first_ddu_date" type="xsd:date">
+													<xsd:annotation>
+														<xsd:documentation>Дата регистрации первого ДДУ</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="transfer_deadline" type="xsd:string">
+													<xsd:annotation>
+														<xsd:documentation>Срок передачи застройщиком объекта</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:choice>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="record_transfer" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Перенос записи об ограничении/обременении</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:annotation>
+									<xsd:documentation/>
+								</xsd:annotation>
+								<xsd:all>
+									<xsd:element name="record_date" type="dateTimeWithUserTZ" minOccurs="1">
+										<xsd:annotation>
+											<xsd:documentation>Дата внесения записей</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="restriction_prev_existing" minOccurs="1">
+										<xsd:annotation>
+											<xsd:documentation>Регистрация ограничения права или обременения объекта недвижимости на ранее существовавший объект</xsd:documentation>
+										</xsd:annotation>
+										<xsd:complexType>
+											<xsd:annotation>
+												<xsd:documentation/>
+											</xsd:annotation>
+											<xsd:all>
+												<xsd:element name="number" type="RestrictRecordNumber" minOccurs="1">
+													<xsd:annotation>
+														<xsd:documentation>Номер регистрации ограничения права или обременения объекта недвижимости на ранее существовавший объект</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+												<xsd:element name="registration_date" type="dateTimeWithUserTZ" minOccurs="1">
+													<xsd:annotation>
+														<xsd:documentation>Дата государственной регистрации</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:all>
+										</xsd:complexType>
+									</xsd:element>
+								</xsd:all>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="extinguishment" type="Extinguishment" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Погашение ограничения/обременения в связи с образованием Единого недвижимого комплекса</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="restrict_parties" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения о лицах</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:annotation>
+						<xsd:documentation/>
+					</xsd:annotation>
+					<xsd:all>
+						<xsd:element name="restricted_rights_parties" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о лицах, в пользу которых установлены ограничения права и обременения ОН</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="restricted_rights_party" type="RestrictedRightsPartyExp" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Сведения о лице, в пользу которого установлены ограничения права и обременения объекта недвижимости</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="restricting_rights_parties" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о лицах, права которых ограничиваются и обременяются ОН</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="restricting_rights_party" type="RestrictingRightsPartyExp" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Сведения о лице, права которого ограничиваются и обременяются объекты недвижимости</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="underlying_documents" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Документы-основания</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="underlying_document" type="DocumentRequisitesExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Документ-основание</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="litigations" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Наличие судебного спора</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="litigation" type="LitigationExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Наличие судебного спора</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="third_party_consents" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Согласие третьих лиц</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="third_party_consent" type="ThirdPartyConsentExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Согласие третьих лиц</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="state_expropriation" type="StateExpropriationExp" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Изъятие для государственных или муниципальных нужд</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="limited_circulation" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Сведения об ограничении оборотоспособности земельного участка в соответствии со статьей 11 Федерального закона от 1 мая 2016 г. № 119-ФЗ</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="limited_circulation_info" type="RightRecordNumber">
+							<xsd:annotation>
+								<xsd:documentation>Сведения об ограничении оборотоспособности внесены в запись о безвозмездном пользовании</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="pers_agreement" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Предоставление персональных данных третьим лицам</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="pers_agreement" type="PersonalAgreementExp" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Сведения о предоставлении</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="other_data" type="OtherData" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Иные сведения</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="special_marks" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Особые отметки Регистратора</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="special_mark" type="RegistryInfoExp" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Особая отметка Регистратора</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:all>
+	</xsd:complexType>
+</xsd:schema>

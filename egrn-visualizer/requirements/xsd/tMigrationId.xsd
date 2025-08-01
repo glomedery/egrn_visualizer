@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2014 sp1 (x64) (http://www.altova.com) by Bubnov Dmitrij Vladimirovich (FGUP CNII EISU) -->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xsd:include schemaLocation="commonSimpleTypes.xsd"/>
+	<xsd:complexType name="SubjectUisId">
+		<xsd:annotation>
+			<xsd:documentation>Уникальный идентификатор субъекта из УИС ЕГРП</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="subject_uis_id" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Уникальный идентификатор субъекта из УИС ЕГРП</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="DocUisId">
+		<xsd:annotation>
+			<xsd:documentation>Уникальный идентификатор документа из УИС ЕГРП</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="doc_uis_id" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation>Уникальный идентификатор документа из УИС ЕГРП</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>
